@@ -33,6 +33,7 @@ export default async function AdminTabs() {
           { href: "/portal/admin/sessions", label: "Sessions" },
           { href: "/portal/admin/messages", label: "Messages", count: unreadMessages ?? 0 },
           { href: "/portal/admin/clients", label: "Manage clients" },
+          { href: "/portal/admin/flyers", label: "Flyers" },
           { href: "/portal/admin/notifications", label: "Notifications" },
         ]}
       />

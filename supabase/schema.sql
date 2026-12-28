@@ -161,3 +161,16 @@ create table if not exists public.push_subscriptions (
 );
 
 alter table public.push_subscriptions enable row level security;
+
+-- Flyer QR tracking (also in migrations/2026-12-28-flyer-tracking.sql).
+create table if not exists public.flyer_scans (
+  id uuid primary key default gen_random_uuid(),
+  code text not null,
+  visitor_id text,
+  user_agent text,
+  scanned_at timestamptz not null default now()
+);
+
+create index if not exists flyer_scans_code_idx on public.flyer_scans (code, scanned_at);
+alter table public.flyer_scans enable row level security;
+alter table public.consultations add column if not exists source text;
