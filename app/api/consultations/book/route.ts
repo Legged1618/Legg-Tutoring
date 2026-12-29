@@ -1,4 +1,6 @@
 import { NextResponse, after } from "next/server";
+import { cookies } from "next/headers";
+import { FLYER_SOURCE_COOKIE, cleanFlyerCode } from "@/lib/flyers";
 import { notifyTutor } from "@/lib/push";
 import { formatShort } from "@/lib/format";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -55,6 +57,7 @@ export async function POST(request: Request) {
       subject: subject || null,
       notes: notes || null,
       scheduled_at: slot.toISOString(),
+      source: cleanFlyerCode((await cookies()).get(FLYER_SOURCE_COOKIE)?.value),
     })
     .select()
     .single();

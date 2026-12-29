@@ -2679,3 +2679,13 @@ header {
 
 .session-plan li strong { display: block; font-size: 0.98rem; }
 .session-plan li p { margin: 2px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+/* Admin Flyers tab */
+.flyer-table-wrap { overflow-x: auto; margin-bottom: 2rem; }
+.flyer-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.flyer-table th,
+.flyer-table td { padding: 0.6rem 0.75rem; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.flyer-table th:first-child,
+.flyer-table td:first-child { text-align: left; }
+.flyer-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); font-weight: 600; }
+.flyer-table tfoot td { font-weight: 600; border-bottom: none; border-top: 2px solid var(--rule); }
