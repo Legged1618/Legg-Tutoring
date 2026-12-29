@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { JOIN_OPENS_MINUTES_BEFORE, type JoinWindowState } from "@/lib/lessonspace";
+import { JOIN_OPENS_MINUTES_BEFORE, type JoinWindowState } from "@/lib/sessionMeeting";
 import { TUTOR_TIMEZONE } from "@/lib/availability";
 
 /**
- * The live session page body: the embedded Lessonspace room (video, voice
- * and shared whiteboard) once the join window is open, or a notice saying
- * when it opens. The tutor can open the room any time to set up the board.
+ * The session join page body: a "Join on Google Meet" button once the join
+ * window is open, or a notice saying when it opens. The tutor sees the
+ * button any time, so he can start the call and set up the board early.
  */
 export default function SessionRoom({
   heading,
@@ -13,7 +13,7 @@ export default function SessionRoom({
   durationMinutes,
   closedMessage,
   windowState,
-  clientUrl,
+  meetingUrl,
   isTutor,
   backHref,
   backLabel,
@@ -24,8 +24,8 @@ export default function SessionRoom({
   /** Set when the booking can't be joined at all (cancelled, unpaid). */
   closedMessage: string | null;
   windowState: JoinWindowState;
-  /** This viewer's join link, or null if the room couldn't be launched. */
-  clientUrl: string | null;
+  /** The Meet link, or null when it isn't set or not yet shown to this viewer. */
+  meetingUrl: string | null;
   isTutor: boolean;
   backHref: string;
   backLabel: string;
@@ -53,38 +53,42 @@ export default function SessionRoom({
         <p className="notice">{closedMessage}</p>
       ) : !isTutor && windowState === "early" ? (
         <p className="notice">
-          This room opens {JOIN_OPENS_MINUTES_BEFORE} minutes before the session begins. Come back
-          to this page then to join the session.
+          The video call link appears here {JOIN_OPENS_MINUTES_BEFORE} minutes before the session
+          begins. Come back to this page then to join.
         </p>
       ) : !isTutor && windowState === "ended" ? (
         <p className="notice">This session has ended.</p>
-      ) : !clientUrl ? (
+      ) : !meetingUrl ? (
         <p className="notice">
           {isTutor
-            ? "The Lessonspace room couldn't be opened. Check LESSONSPACE_API_KEY in Vercel, then reload."
-            : "Your room isn't ready yet. Please reload in a minute."}
+            ? "No meeting link is set. Add your Google Meet link as SESSION_MEETING_URL in Vercel, then redeploy."
+            : "Your video call link isn't ready yet. Please reload in a minute, or check your messages from your tutor."}
         </p>
       ) : (
-        <>
+        <div className="session-join">
           {isTutor && windowState !== "open" && (
-            <p className="notice" style={{ marginTop: 0, marginBottom: 16 }}>
+            <p className="notice" style={{ marginTop: 0 }}>
               {windowState === "early"
-                ? `The client can join ${JOIN_OPENS_MINUTES_BEFORE} minutes before the start. You can set up the board now.`
+                ? `The client sees the join link ${JOIN_OPENS_MINUTES_BEFORE} minutes before the start. You can open the call and set up your board now.`
                 : "This session's join window has closed for the client."}
             </p>
           )}
-          <div className="session-room-frame">
-            <iframe
-              src={clientUrl}
-              title="Live session room"
-              allow="camera; microphone; display-capture; autoplay; fullscreen; clipboard-read; clipboard-write"
-              allowFullScreen
-            />
-          </div>
-          <p className="notice">
-            Allow camera and microphone access when your browser asks. Headphones help prevent echo.
-          </p>
-        </>
+          <a href={meetingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-auto">
+            Join on Google Meet
+          </a>
+          {isTutor ? (
+            <p className="notice">
+              Admit the student when they ask to join, then share your board window with
+              &ldquo;Share screen&rdquo;. Export the board to PDF afterward if you want to send it.
+            </p>
+          ) : (
+            <p className="notice">
+              The call opens in a new tab and works on a laptop, tablet or phone. Click &ldquo;Ask
+              to join&rdquo; and your tutor will let you in. Allow camera and microphone access
+              when asked; headphones help prevent echo.
+            </p>
+          )}
+        </div>
       )}
 
       <p style={{ textAlign: "center", marginTop: 20 }}>

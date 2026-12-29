@@ -59,14 +59,14 @@ Setup: run `supabase/migrations/2026-10-01-push-subscriptions.sql`, then set `NE
 2. Grab an API key under **API Keys** and put it in `RESEND_API_KEY`.
 3. For real sending to any address, verify your own domain under **Domains** and set `EMAIL_FROM` to an address on it (e.g. `Legg Tutoring <hello@leggtutoring.com>`). Until then, the default `onboarding@resend.dev` sender only delivers to your own Resend account email — fine for testing, not for real clients.
 
-### 4. Lessonspace (live session room) — from $9/month
+### 4. Google Meet (live sessions) — free
 
-Each paid session has its own Lessonspace room (two-way video and voice, plus a shared whiteboard with math tools that both sides can write on), embedded on the site at `/portal/session/<id>` (login required; linked from the portal calendar and the confirmation email). Free consultations are phone calls and don't get a room. Clients don't need a Lessonspace account. The room opens to the client 10 minutes before the start; the tutor can open it any time to set up the board, and joins as the room's leader.
+Paid sessions run on your own Google Meet room, with your digital blackboard (e.g. Xournal++) shared into the call. Each session has a join page at `/portal/session/<id>` (login required; linked from the portal calendar and the confirmation email). The page shows a **Join on Google Meet** button to the client from 10 minutes before the start until 30 minutes after the scheduled end; the tutor sees it any time. The Meet link itself is never emailed.
 
-1. Sign up at [thelessonspace.com](https://www.thelessonspace.com/pricing) (Basic is $9/month for 10 session hours; every plan includes the API).
-2. Copy your organisation's API key into `LESSONSPACE_API_KEY`.
+1. In Google Meet or Calendar, create a meeting link you'll reuse for every session.
+2. Set it as `SESSION_MEETING_URL`. Leave it unset to reuse `CONSULTATION_MEETING_URL`.
 
-Rooms are created on demand from the booking id, so there's nothing to store or migrate. If the key is missing or Lessonspace is down, the join page says the room isn't ready and bookings still work.
+Students outside your Google account click "Ask to join", so you admit each one yourself.
 
 ### 5. Vercel (hosting) — free for this size of site
 

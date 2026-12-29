@@ -1,7 +1,8 @@
 /**
  * The video call link for free consultations: the tutor's own meeting room
  * (for example a Google Meet or Zoom link), set as CONSULTATION_MEETING_URL.
- * Consultations don't use Lessonspace; that room is for paid sessions only.
+ * Paid sessions use SESSION_MEETING_URL (see lib/sessionMeeting.ts), which
+ * falls back to this link.
  * Returns null when it isn't set, so pages and emails can fall back to
  * "the link will be emailed before the call".
  */

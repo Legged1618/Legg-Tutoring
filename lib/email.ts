@@ -89,7 +89,7 @@ Your ${s.durationMinutes}-minute virtual tutoring session is confirmed and paid 
 
 ${when}
 
-At the scheduled time, join your session here (it opens 10 minutes early, right in your browser):
+At the scheduled time, sign in and join your session here. The Google Meet video call link appears 10 minutes before the start:
 
 ${roomUrl}
 

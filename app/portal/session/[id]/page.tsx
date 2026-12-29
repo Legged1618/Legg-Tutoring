@@ -1,8 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
-import { joinWindowState, launchSpace } from "@/lib/lessonspace";
+import { joinWindowState, sessionMeetingUrl } from "@/lib/sessionMeeting";
 import SessionRoom from "@/components/SessionRoom";
-import { TUTOR_NAME } from "@/lib/tutor";
 
 export default async function SessionRoomPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -40,21 +39,13 @@ export default async function SessionRoomPage({ params }: { params: Promise<{ id
   const windowState = joinWindowState(scheduledAt, session.duration_minutes);
   const closedMessage =
     session.status === "pending_payment"
-      ? "This session isn't paid yet, so its room isn't open."
+      ? "This session isn't paid yet, so it can't be joined."
       : session.status === "scheduled" || session.status === "completed"
         ? null
-        : "This session was cancelled, so its room is closed.";
+        : "This session was cancelled, so it can't be joined.";
 
-  const clientUrl =
-    !closedMessage && (isTutor || windowState === "open")
-      ? await launchSpace({
-          spaceId: `session-${session.id}`,
-          spaceName: `Legg Tutoring: ${clientLabel}`,
-          user: isTutor
-            ? { id: "tutor", name: TUTOR_NAME, email: user.email, leader: true }
-            : { id: user.id, name: clientLabel, email: client?.email, leader: false },
-        })
-      : null;
+  // The client only gets the link inside their own join window.
+  const meetingUrl = !closedMessage && (isTutor || windowState === "open") ? sessionMeetingUrl() : null;
 
   return (
     <SessionRoom
@@ -63,7 +54,7 @@ export default async function SessionRoomPage({ params }: { params: Promise<{ id
       durationMinutes={session.duration_minutes}
       closedMessage={closedMessage}
       windowState={windowState}
-      clientUrl={clientUrl}
+      meetingUrl={meetingUrl}
       isTutor={isTutor}
       backHref={isTutor ? "/portal/admin/calendar" : "/portal"}
       backLabel={isTutor ? "Back to calendar" : "Back to your sessions"}
