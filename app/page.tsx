@@ -23,40 +23,41 @@ const STEPS = [
   },
   {
     title: "Meet online",
-    short: "Live video and a shared whiteboard.",
-    body: "Join from your portal with one click. Live video, voice and a shared whiteboard, with nothing to install.",
+    short: "Live video and a digital blackboard.",
+    body: "Join from your portal. We talk face to face while I work problems out on a digital blackboard you can follow line by line, ask about and look back on.",
   },
 ];
 
+// DRAFT copy for Ed to edit: undergrad course groups, from the VT flyer list.
 const LEVELS = [
   {
-    title: "Middle School",
+    title: "Before Calculus",
     accent: "teal",
-    body: "Build the foundations that everything later depends on, and the confidence to go with them.",
-    topics: ["Pre-algebra", "Fractions & ratios", "Integers", "Intro to equations", "Math 7 & 8"],
+    body: "Close the algebra gaps that make every later course harder, before the first exam does it for you.",
+    topics: ["College algebra", "Precalculus", "Trigonometry", "Preparation for Calculus"],
   },
   {
-    title: "High School",
+    title: "Calculus",
     accent: "brass",
-    body: "Keep up in class, close the gaps, and get ready for tests that count.",
-    topics: ["Algebra I & II", "Geometry", "Trigonometry", "Precalculus", "Calculus", "SAT / ACT math"],
+    body: "The sequence most majors have to get through. Limits, derivatives, integrals and series, one idea at a time.",
+    topics: ["Calculus I", "Calculus II", "Multivariable Calculus", "Business Calculus"],
   },
   {
-    title: "College",
+    title: "Beyond Calculus",
     accent: "ink",
-    body: "Work through the courses that weed people out, one concept at a time.",
-    topics: ["College algebra", "Calculus I–III", "Linear algebra"],
+    body: "Upper-level courses where the problem sets get long and proofs start to show up.",
+    topics: ["Linear algebra", "Differential equations", "Discrete mathematics"],
   },
 ];
 
 const ARTICLES = [
   {
-    tag: "Mindset",
-    title: "There's no such thing as a “math person”",
-    body: "Research from Stanford's youcubed team on how mistakes and effort grow math ability, and what parents can say to help.",
-    href: "https://www.youcubed.org/",
-    source: "youcubed.org",
-    art: "youcubed" as ArticleArtKind,
+    tag: "Course notes",
+    title: "Notes for the whole calculus sequence",
+    body: "Paul's Online Math Notes walk through Algebra, Calculus I–III and Differential Equations with worked examples and practice problems.",
+    href: "https://tutorial.math.lamar.edu/",
+    source: "tutorial.math.lamar.edu",
+    art: "pauls" as ArticleArtKind,
   },
   {
     tag: "Study skills",
@@ -69,7 +70,7 @@ const ARTICLES = [
   {
     tag: "Tools",
     title: "See the graph, not just the formula",
-    body: "Desmos is a free graphing calculator that makes functions click. Students can use it at home to see what an equation really does.",
+    body: "Desmos is a free graphing calculator that makes functions click. Use it to check your work and see what an equation really does.",
     href: "https://www.desmos.com/calculator",
     source: "desmos.com",
     art: "desmos" as ArticleArtKind,
@@ -77,18 +78,18 @@ const ARTICLES = [
   {
     tag: "Practice",
     title: "Free practice between sessions",
-    body: "Khan Academy has a lesson and practice set for nearly every topic from pre-algebra through calculus.",
+    body: "Khan Academy has a lesson and practice set for nearly every topic from algebra through multivariable calculus and linear algebra.",
     href: "https://www.khanacademy.org/math",
     source: "khanacademy.org",
     art: "khan" as ArticleArtKind,
   },
   {
-    tag: "Geometry",
-    title: "Move the shapes yourself",
-    body: "GeoGebra lets students drag points and watch angles, areas and proofs change in real time.",
-    href: "https://www.geogebra.org/",
-    source: "geogebra.org",
-    art: "geogebra" as ArticleArtKind,
+    tag: "Intuition",
+    title: "See what linear algebra is doing",
+    body: "3Blue1Brown's Essence of Linear Algebra and Essence of Calculus series animate the ideas behind the formulas.",
+    href: "https://www.3blue1brown.com/",
+    source: "3blue1brown.com",
+    art: "threeblue" as ArticleArtKind,
   },
   {
     tag: "Test prep",
@@ -101,9 +102,9 @@ const ARTICLES = [
 ];
 
 const SESSION_PLAN = [
-  { time: "0:00", title: "Check in", body: "What's due, what's coming up, what's confusing." },
+  { time: "0:00", title: "Check in", body: "Which problem set is due, when the next exam is, what's confusing." },
   { time: "0:05", title: "Warm up", body: "A quick problem or two from last time." },
-  { time: "0:15", title: "Work through it together", body: "New material, step by step on the whiteboard." },
+  { time: "0:15", title: "Work through it together", body: "I work examples step by step on the blackboard while you follow and ask." },
   { time: "0:40", title: "Your turn", body: "You solve, I coach and catch the gaps." },
   { time: "0:55", title: "Wrap up", body: "What to practice before next time." },
 ];
@@ -146,11 +147,13 @@ export default async function HomePage() {
                 content: (
                   <div className="hero-grid">
                     <div className="hero-copy">
-                      <span className="eyebrow">Virtual math tutoring &middot; Nationwide</span>
+                      <span className="eyebrow">Virtual math tutoring for college students</span>
                       <h1 className="hero-title">Mathematics, Personalized</h1>
                       <p className="lede">
-                        Welcome to Legg Tutoring! Work on your weaknesses, polish your strengths, and
-                        perform academically!
+                        {/* DRAFT copy for Ed to edit */}
+                        One-on-one help with calculus, linear algebra, differential equations and the
+                        rest of your college math. Bring the problem set; we&apos;ll work through it
+                        together.
                       </p>
                       <div className="hero-cta-row">
                         <Link href="/consultation" className="btn">
@@ -174,8 +177,8 @@ export default async function HomePage() {
                       <span className="eyebrow">How it works</span>
                       <h2 className="hero-title">From first call to first session</h2>
                       <p className="lede">
-                        A free video call, a calendar to pick your times, and a private online room
-                        for every session.
+                        A free video call, a calendar to pick your times, and a live session where you
+                        watch every step on my digital blackboard.
                       </p>
                       <div className="hero-cta-row">
                         <a href="#how" className="btn btn-secondary">
@@ -199,18 +202,18 @@ export default async function HomePage() {
               },
               {
                 id: "subjects",
-                label: "Subjects",
+                label: "Courses",
                 content: (
                   <div className="hero-grid">
                     <div className="hero-copy">
-                      <span className="eyebrow">Subjects and Levels</span>
-                      <h2 className="hero-title">Middle school through undergraduate</h2>
+                      <span className="eyebrow">Courses</span>
+                      <h2 className="hero-title">Precalculus through upper-level math</h2>
                       <p className="lede">
-                        From pre-algebra foundations to calculus and linear algebra.
+                        The courses that show up on almost every STEM and business degree plan.
                       </p>
                       <div className="hero-cta-row">
                         <a href="#subjects" className="btn btn-secondary">
-                          See all subjects
+                          See all courses
                         </a>
                       </div>
                     </div>
@@ -330,8 +333,8 @@ export default async function HomePage() {
         <div className="wrap">
           <Reveal className="section-head">
             <span className="section-number">02</span>
-            <h2>Subjects and Levels</h2>
-            <p>From middle school foundations through undergraduate specialties.</p>
+            <h2>Courses</h2>
+            <p>From precalculus to the upper-level courses of a math, science or engineering degree.</p>
           </Reveal>
           <div className="subject-grid">
             {LEVELS.map((level, i) => (
@@ -346,6 +349,12 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal className="subject-note">
+            <p>
+              Don&apos;t see your course? Ask about it in your free consultation. High school
+              students taking Algebra II through AP Calculus are welcome too.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -354,15 +363,16 @@ export default async function HomePage() {
           <Reveal className="split-copy">
             <span className="section-number">03</span>
             <h2>What a session looks like</h2>
+            {/* DRAFT copy for Ed to edit */}
             <p>
-              Every session happens in a private online room built for math. We see and hear each
-              other, and we both write on the same whiteboard, with graphs, equation tools and room
-              to work problems out step by step.
+              We meet on live video, and I work through problems on a digital blackboard that you
+              see on your screen. You follow each step as it&apos;s written, stop me anywhere to ask
+              why, and talk through the next step yourself.
             </p>
             <ul className="check-list">
-              <li>Join from your portal, starting 10 minutes before the session</li>
-              <li>Works in a web browser on a laptop or tablet, nothing to install</li>
-              <li>Bring homework, a study guide or a test that&apos;s coming up</li>
+              <li>Join from your portal on a laptop or tablet</li>
+              <li>Bring a problem set, old exams, or the section you&apos;re stuck on</li>
+              <li>Exam coming up? We&apos;ll plan backwards from the test date</li>
               <li>Message your tutor in the portal between sessions</li>
             </ul>
           </Reveal>
@@ -401,7 +411,7 @@ export default async function HomePage() {
               <div className="price-amount">Free</div>
               <p className="price-sub">15-minute video call</p>
               <ul className="check-list">
-                <li>Talk through goals and where things stand</li>
+                <li>Talk through your course and where things stand</li>
                 <li>See if we&apos;re a good fit</li>
                 <li>Always free, no payment details needed</li>
               </ul>
@@ -486,8 +496,8 @@ export default async function HomePage() {
         <div className="wrap">
           <Reveal className="section-head">
             <span className="section-number">06</span>
-            <h2>What families say</h2>
-            <p>Reviews from students and parents will appear here.</p>
+            <h2>What students say</h2>
+            <p>Reviews from students will appear here.</p>
           </Reveal>
           <div className="review-grid">
             {[0, 1, 2].map((i) => (
@@ -514,7 +524,7 @@ export default async function HomePage() {
           <Reveal className="section-head">
             <span className="section-number">06</span>
             <h2>Math &amp; Education, Worth a Look</h2>
-            <p>Free tools and reading for students and parents.</p>
+            <p>Free tools and reading to use between sessions.</p>
           </Reveal>
           <div className="article-grid">
             {ARTICLES.map((a, i) => (
