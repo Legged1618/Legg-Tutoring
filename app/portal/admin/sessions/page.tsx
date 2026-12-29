@@ -43,6 +43,11 @@ export default async function AdminSessionsPage() {
         <div className="section-head">
           <h2>All sessions</h2>
           <p>Every client&apos;s paid sessions, across the whole client list.</p>
+          <p style={{ marginTop: 14 }}>
+            <Link href="/portal/admin/test-room" className="btn btn-secondary btn-auto btn-sm">
+              Try a test session
+            </Link>
+          </p>
         </div>
 
         <div className="session-list">
