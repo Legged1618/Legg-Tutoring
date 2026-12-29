@@ -45,7 +45,7 @@ const LEVELS = [
     title: "College",
     accent: "ink",
     body: "Work through the courses that weed people out, one concept at a time.",
-    topics: ["College algebra", "Calculus I–III", "Statistics", "Linear algebra"],
+    topics: ["College algebra", "Calculus I–III", "Linear algebra"],
   },
 ];
 
@@ -206,7 +206,7 @@ export default async function HomePage() {
                       <span className="eyebrow">Subjects and Levels</span>
                       <h2 className="hero-title">Middle school through undergraduate</h2>
                       <p className="lede">
-                        From pre-algebra foundations to calculus, statistics and linear algebra.
+                        From pre-algebra foundations to calculus and linear algebra.
                       </p>
                       <div className="hero-cta-row">
                         <a href="#subjects" className="btn btn-secondary">

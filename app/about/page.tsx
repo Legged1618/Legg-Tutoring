@@ -16,8 +16,8 @@ const PRINCIPLES = [
     body: "A struggle with today's homework usually starts a few topics back. We find that spot first, so new material has something solid to stand on.",
   },
   {
-    title: "Understand, then practice",
-    body: "Knowing why a step works makes it stick. Once it makes sense, we practice until it's automatic.",
+    title: "Practical and Conceptual learning",
+    body: "Practice and understanding feed and depend on each other. Sometimes, building conceptual understanding first is essential to begin practice. Others, taking a practical approach to start can deepen understanding. I work with students directly to assess their needs and prescribe the best course of action to tackle any mathematical challenge.",
   },
   {
     title: "Mistakes are information",
