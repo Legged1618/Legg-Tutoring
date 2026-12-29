@@ -558,6 +558,8 @@ header {
 .subject-card.accent-ink { border-top-color: var(--ink); }
 .subject-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
 .subject-card p { color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 16px; }
+.subject-note { margin-top: 26px; text-align: center; }
+.subject-note p { color: var(--ink-soft); font-size: 0.98rem; margin: 0 auto; max-width: 640px; }
 
 .topic-chips {
   list-style: none;

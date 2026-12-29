@@ -19,83 +19,90 @@ type Problem = {
 
 const PROBLEMS: Problem[] = [
   {
-    topic: "Algebra",
-    level: "Middle school",
-    prompt: "Solve for x:  2x + 3 = 11",
-    steps: ["2x + 3 − 3 = 11 − 3", "2x = 8", "2x ÷ 2 = 8 ÷ 2"],
+    topic: "Precalculus",
+    level: "Logarithms",
+    prompt: "Solve:  log₂(x) + log₂(x − 2) = 3",
+    steps: ["log₂(x(x − 2)) = 3", "x² − 2x − 8 = 0", "(x − 4)(x + 2) = 0;  need x > 2"],
     answer: "x = 4",
   },
   {
-    topic: "Geometry",
-    level: "High school",
+    topic: "Precalculus",
+    level: "Right triangles",
     prompt: "Find the missing side c.",
     steps: ["a² + b² = c²", "3² + 4² = c²", "9 + 16 = 25 = c²"],
     answer: "c = 5",
     figure: "triangle",
   },
   {
-    topic: "Fractions",
-    level: "Middle school",
-    prompt: "Add:  1/2 + 1/3",
-    steps: ["Common denominator: 6", "1/2 = 3/6  and  1/3 = 2/6", "3/6 + 2/6"],
-    answer: "= 5/6",
+    topic: "Calculus I",
+    level: "Limits",
+    prompt: "Evaluate:  lim x→0  sin(3x) / x",
+    steps: ["Rewrite: 3 · sin(3x) / (3x)", "lim u→0  sin(u) / u = 1", "3 · 1"],
+    answer: "= 3",
   },
   {
-    topic: "Graphing",
-    level: "High school",
-    prompt: "Slope through (1, 2) and (3, 6)",
-    steps: ["m = (y₂ − y₁) / (x₂ − x₁)", "m = (6 − 2) / (3 − 1)", "m = 4 / 2"],
-    answer: "m = 2",
+    topic: "Calculus I",
+    level: "Derivatives",
+    prompt: "Differentiate:  x² · sin x",
+    steps: ["Product rule: (fg)′ = f′g + fg′", "f = x², f′ = 2x;  g = sin x, g′ = cos x"],
+    answer: "= 2x sin x + x² cos x",
+  },
+  {
+    topic: "Calculus I",
+    level: "Tangent lines",
+    prompt: "Tangent to y = x² at x = 1",
+    steps: ["y′ = 2x, so slope m = 2", "Point: (1, 1)", "y − 1 = 2(x − 1)"],
+    answer: "y = 2x − 1",
     figure: "line",
   },
   {
-    topic: "Percents",
-    level: "Middle school",
-    prompt: "What is 15% of 80?",
-    steps: ["15% = 0.15", "0.15 × 80"],
-    answer: "= 12",
+    topic: "Calculus II",
+    level: "Integration",
+    prompt: "Integrate:  ∫ x eˣ dx",
+    steps: ["By parts: u = x, dv = eˣ dx", "du = dx,  v = eˣ", "x eˣ − ∫ eˣ dx"],
+    answer: "= eˣ(x − 1) + C",
   },
   {
-    topic: "Order of operations",
-    level: "Middle school",
-    prompt: "Simplify:  3 + 4 × 2²",
-    steps: ["Exponent first: 2² = 4", "3 + 4 × 4", "3 + 16"],
-    answer: "= 19",
+    topic: "Calculus II",
+    level: "Series",
+    prompt: "Sum:  Σ (n = 0 to ∞)  (1/3)ⁿ",
+    steps: ["Geometric, r = 1/3, |r| < 1", "Sum = 1 / (1 − r)", "1 / (2/3)"],
+    answer: "= 3/2",
   },
   {
-    topic: "Quadratics",
-    level: "High school",
-    prompt: "Solve:  x² − 4x + 3 = 0",
-    steps: ["(x − 1)(x − 3) = 0", "x − 1 = 0  or  x − 3 = 0"],
-    answer: "x = 1 or x = 3",
+    topic: "Multivariable",
+    level: "Partial derivatives",
+    prompt: "∂f/∂y  for  f(x, y) = x²y + y³",
+    steps: ["Treat x as a constant", "x² · 1 + 3y²"],
+    answer: "= x² + 3y²",
   },
   {
-    topic: "Systems",
-    level: "High school",
-    prompt: "x + y = 10  and  x − y = 4",
-    steps: ["Add the equations: 2x = 14", "x = 7", "7 + y = 10"],
-    answer: "x = 7, y = 3",
+    topic: "Linear Algebra",
+    level: "Determinants",
+    prompt: "det of  [ 2  1 ; 5  3 ]",
+    steps: ["det = ad − bc", "(2)(3) − (1)(5)", "6 − 5"],
+    answer: "= 1",
   },
   {
-    topic: "Proportions",
-    level: "Middle school",
-    prompt: "Solve:  3/4 = x/20",
-    steps: ["Cross multiply: 4x = 3 · 20", "4x = 60"],
-    answer: "x = 15",
+    topic: "Linear Algebra",
+    level: "Eigenvalues",
+    prompt: "Eigenvalues of  [ 2  0 ; 0  5 ]",
+    steps: ["det(A − λI) = 0", "(2 − λ)(5 − λ) = 0"],
+    answer: "λ = 2, 5",
   },
   {
-    topic: "Circles",
-    level: "High school",
-    prompt: "Area of a circle with radius 3",
-    steps: ["A = πr²", "A = π · 3²"],
-    answer: "A = 9π ≈ 28.3",
+    topic: "Differential Eq.",
+    level: "First order",
+    prompt: "Solve:  y′ = 3y,  y(0) = 2",
+    steps: ["Separate: dy / y = 3 dt", "ln|y| = 3t + C", "y = Ce³ᵗ, and y(0) = 2 gives C = 2"],
+    answer: "y = 2e³ᵗ",
   },
   {
-    topic: "Calculus",
-    level: "College",
-    prompt: "Differentiate:  x³ + 2x",
-    steps: ["Power rule: d/dx xⁿ = nxⁿ⁻¹", "3x² + 2 · 1"],
-    answer: "= 3x² + 2",
+    topic: "Discrete Math",
+    level: "Counting",
+    prompt: "Ways to choose 2 of 5 people",
+    steps: ["C(n, k) = n! / (k!(n − k)!)", "5! / (2! · 3!)", "120 / 12"],
+    answer: "= 10",
   },
 ];
 
@@ -183,10 +190,10 @@ export default function ProblemShuffle() {
                       <line key={`y${v}`} y1={v} y2={v} x1="4" x2="96" />
                     ))}
                   </g>
-                  <path d="M8 72 H96 M8 72 V4" stroke="#52616F" strokeWidth="1.4" fill="none" />
-                  <path d="M10 70 L80 8" stroke="#3E6C70" strokeWidth="2.4" />
-                  <circle cx="30" cy="52" r="3.5" fill="#A9762E" />
-                  <circle cx="60" cy="26" r="3.5" fill="#A9762E" />
+                  <path d="M4 72 H96 M30 76 V4" stroke="#52616F" strokeWidth="1.4" fill="none" />
+                  <polyline points="5.0 57.0 7.5 59.9 10.0 62.4 12.5 64.7 15.0 66.6 17.5 68.2 20.0 69.6 22.5 70.7 25.0 71.4 27.5 71.8 30.0 72.0 32.5 71.8 35.0 71.4 37.5 70.7 40.0 69.6 42.5 68.2 45.0 66.6 47.5 64.7 50.0 62.4 52.5 59.9 55.0 57.0 57.5 53.8 60.0 50.4 62.5 46.6 65.0 42.6 67.5 38.2 70.0 33.6 72.5 28.6 75.0 23.4 77.5 17.9 80.0 12.0" fill="none" stroke="#3E6C70" strokeWidth="2.4" />
+                  <path d="M42.5 72 L80 27" stroke="#A9762E" strokeWidth="2" />
+                  <circle cx="55" cy="57" r="3.5" fill="#A9762E" />
                 </svg>
               )}
             </div>

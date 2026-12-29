@@ -4,23 +4,23 @@
  * visitors can tell at a glance where the link goes. Drawn as SVG so they stay
  * sharp and need no outside images.
  */
-export type ArticleArtKind = "youcubed" | "learningscientists" | "desmos" | "khan" | "geogebra" | "retrieval";
+export type ArticleArtKind = "pauls" | "learningscientists" | "desmos" | "khan" | "threeblue" | "retrieval";
 
 const DOMAIN: Record<ArticleArtKind, string> = {
-  youcubed: "youcubed.org",
+  pauls: "tutorial.math.lamar.edu",
   learningscientists: "learningscientists.org",
   desmos: "desmos.com/calculator",
   khan: "khanacademy.org/math",
-  geogebra: "geogebra.org",
+  threeblue: "3blue1brown.com",
   retrieval: "retrievalpractice.org",
 };
 
 const BACKDROP: Record<ArticleArtKind, [string, string]> = {
-  youcubed: ["#3E6C70", "#6E9A9C"],
+  pauls: ["#3E6C70", "#6E9A9C"],
   learningscientists: ["#A9762E", "#D4A45E"],
   desmos: ["#1D2733", "#42566B"],
   khan: ["#2F5558", "#3E6C70"],
-  geogebra: ["#8C5F22", "#A9762E"],
+  threeblue: ["#8C5F22", "#A9762E"],
   retrieval: ["#2A3846", "#52616F"],
 };
 
@@ -54,11 +54,11 @@ export default function ArticleArt({ kind }: { kind: ArticleArtKind }) {
           {DOMAIN[kind]}
         </text>
         <g transform="translate(0 20)">
-          {kind === "youcubed" && <Youcubed />}
+          {kind === "pauls" && <PaulsNotes />}
           {kind === "learningscientists" && <LearningScientists />}
           {kind === "desmos" && <Desmos />}
           {kind === "khan" && <Khan />}
-          {kind === "geogebra" && <GeoGebra />}
+          {kind === "threeblue" && <ThreeBlue />}
           {kind === "retrieval" && <Retrieval />}
         </g>
       </g>
@@ -66,31 +66,36 @@ export default function ArticleArt({ kind }: { kind: ArticleArtKind }) {
   );
 }
 
-function Youcubed() {
-  // A "number talk" dot picture: how many dots, and how do you see them?
-  const dots: [number, number][] = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) dots.push([150 + c * 16 + (c > 2 ? 8 : 0), 38 + r * 16]);
+function PaulsNotes() {
+  // A class-notes page: course menu on the left, a worked example on the right.
+  const courses = ["Algebra", "Calculus I", "Calculus II", "Calculus III", "Diff. Equations"];
   return (
     <g fontFamily={SANS}>
-      <text x="14" y="22" fontSize="11" fontWeight="700" fill={INK}>
-        Number talks
+      <rect width="276" height="18" fill="#2F3F52" />
+      <text x="10" y="12" fontSize="8" fontWeight="700" fill="#FFFFFF">
+        Paul&apos;s Online Notes
       </text>
-      <text x="14" y="38" fontSize="7.5" fill={SOFT}>
-        How many dots do you see?
-      </text>
-      <text x="14" y="50" fontSize="7.5" fill={SOFT}>
-        How did you see them?
-      </text>
-      <rect x="14" y="62" width="58" height="14" rx="7" fill="#6C4BA6" />
-      <text x="25" y="71.5" fontSize="7" fill="#FFFFFF" fontWeight="600">
-        Try one
-      </text>
-      <rect x="138" y="26" width="118" height="56" rx="6" fill="#F4F0FA" />
-      {dots.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="5" fill={i % 6 < 3 ? "#6C4BA6" : "#E58A3A"} />
+      <rect y="18" width="78" height="112" fill="#F4F6F8" />
+      {courses.map((c, i) => (
+        <text key={c} x="10" y={34 + i * 15} fontSize="7.5" fill={i === 1 ? "#2D70B3" : INK} fontWeight={i === 1 ? 700 : 400}>
+          {c}
+        </text>
       ))}
-      <text x="160" y="96" fontSize="7" fill={SOFT}>
-        3 × 6 = 18 · 9 + 9 = 18
+      <text x="90" y="34" fontSize="9.5" fontWeight="700" fill={INK}>
+        Section 3-4 : Product and Quotient Rule
+      </text>
+      <text x="90" y="50" fontSize="7.5" fill={SOFT}>
+        Example 1  Differentiate each of the following.
+      </text>
+      <rect x="90" y="58" width="174" height="40" rx="4" fill="#F7F5F0" stroke={LINE} />
+      <text x="98" y="74" fontSize="8.5" fill={INK}>
+        (f g)′ = f′ g + f g′
+      </text>
+      <text x="98" y="89" fontSize="8.5" fill={INK}>
+        y = x² sin x  →  y′ = 2x sin x + x² cos x
+      </text>
+      <text x="90" y="112" fontSize="7" fill="#2D70B3">
+        Practice Problems  ·  Assignment Problems
       </text>
     </g>
   );
@@ -202,43 +207,43 @@ function Khan() {
   );
 }
 
-function GeoGebra() {
-  // Tool bar, algebra view, and a triangle with draggable points.
-  const PURPLE = "#6557D2";
-  const pts = { A: [140, 104], B: [250, 104], C: [176, 34] };
+function ThreeBlue() {
+  // Dark video frame: a grid transformed by a matrix, with basis vectors.
+  const BG = "#0F1A24";
+  const BLUE = "#58C4DD";
+  const YEL = "#FFFF66";
+  const lines: string[] = [];
+  // Image of the grid under [[1, 0.5], [0.3, 1]], centered at (138, 70).
+  const map = (x: number, y: number) => [138 + 18 * (x + 0.5 * y), 70 - 18 * (0.3 * x + y)];
+  for (let k = -4; k <= 4; k++) {
+    const [a1, b1] = map(k, -3);
+    const [a2, b2] = map(k, 3);
+    const [c1, d1] = map(-5, k * 0.75);
+    const [c2, d2] = map(5, k * 0.75);
+    lines.push(`M${a1.toFixed(1)} ${b1.toFixed(1)} L${a2.toFixed(1)} ${b2.toFixed(1)}`);
+    lines.push(`M${c1.toFixed(1)} ${d1.toFixed(1)} L${c2.toFixed(1)} ${d2.toFixed(1)}`);
+  }
+  const [ix, iy] = map(1, 0);
+  const [jx, jy] = map(0, 1);
   return (
     <g fontFamily={SANS}>
-      <rect width="276" height="20" fill="#F7F7F9" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <rect key={i} x={8 + i * 22} y="3" width="16" height="14" rx="3" fill={i === 1 ? "#E4E0FA" : "#FFFFFF"} stroke={LINE} />
-      ))}
-      <path d="M33 13 L38 6 L43 13 Z" fill="none" stroke={PURPLE} strokeWidth="1.2" />
-      <circle cx="16" cy="10" r="2" fill={PURPLE} />
-      <rect y="20" width="96" height="110" fill="#FFFFFF" />
-      <line x1="96" x2="96" y1="20" y2="130" stroke={LINE} />
-      {["A = (1, 1)", "B = (6, 1)", "C = (2.6, 4.5)", "α = 65.3°"].map((t, i) => (
-        <g key={t}>
-          <circle cx="12" cy={38 + i * 20} r="3.5" fill={i < 3 ? "#4D4D4D" : PURPLE} />
-          <text x="22" y={41 + i * 20} fontSize="8" fill={INK}>
-            {t}
-          </text>
-        </g>
-      ))}
-      <path
-        d={`M${pts.A[0]} ${pts.A[1]} L${pts.B[0]} ${pts.B[1]} L${pts.C[0]} ${pts.C[1]} Z`}
-        fill="rgba(101,87,210,0.15)"
-        stroke={PURPLE}
-        strokeWidth="1.8"
-      />
-      <path d="M156 104 A16 16 0 0 0 147 90" fill="none" stroke={PURPLE} strokeWidth="1.2" />
-      {Object.entries(pts).map(([name, [x, y]]) => (
-        <g key={name}>
-          <circle cx={x} cy={y} r="4" fill="#4D4D4D" />
-          <text x={x + 5} y={y - 6} fontSize="8" fill={INK}>
-            {name}
-          </text>
-        </g>
-      ))}
+      <rect width="276" height="130" fill={BG} />
+      <path d={lines.join(" ")} stroke={BLUE} strokeOpacity="0.45" strokeWidth="0.9" fill="none" />
+      <path d={`M138 70 L${ix.toFixed(1)} ${iy.toFixed(1)}`} stroke="#83C167" strokeWidth="2.6" />
+      <path d={`M138 70 L${jx.toFixed(1)} ${jy.toFixed(1)}`} stroke="#FC6255" strokeWidth="2.6" />
+      <text x="12" y="20" fontSize="9" fontWeight="700" fill="#FFFFFF">
+        Essence of linear algebra
+      </text>
+      <text x="12" y="32" fontSize="7" fill="#B8C4CF">
+        Chapter 3 · Linear transformations
+      </text>
+      <rect x="206" y="94" width="58" height="26" rx="3" fill="rgba(0,0,0,0.6)" />
+      <text x="212" y="105" fontSize="7.5" fill={YEL}>
+        [ 1   0.5 ]
+      </text>
+      <text x="212" y="115" fontSize="7.5" fill={YEL}>
+        [ 0.3  1  ]
+      </text>
     </g>
   );
 }
