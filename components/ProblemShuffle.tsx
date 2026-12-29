@@ -97,13 +97,6 @@ const PROBLEMS: Problem[] = [
     steps: ["Power rule: d/dx xⁿ = nxⁿ⁻¹", "3x² + 2 · 1"],
     answer: "= 3x² + 2",
   },
-  {
-    topic: "Statistics",
-    level: "College",
-    prompt: "Mean of 4, 7, 9, 10",
-    steps: ["Sum: 4 + 7 + 9 + 10 = 30", "30 ÷ 4"],
-    answer: "= 7.5",
-  },
 ];
 
 const VISIBLE = 3;
