@@ -174,3 +174,21 @@ create table if not exists public.flyer_scans (
 create index if not exists flyer_scans_code_idx on public.flyer_scans (code, scanned_at);
 alter table public.flyer_scans enable row level security;
 alter table public.consultations add column if not exists source text;
+
+-- Session files (also in migrations/2026-12-30-session-files.sql).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('session-files', 'session-files', false, 52428800, array['application/pdf'])
+on conflict (id) do nothing;
+
+create table if not exists public.session_files (
+  id uuid primary key default gen_random_uuid(),
+  client_id uuid not null references public.clients (id) on delete cascade,
+  session_id uuid references public.sessions (id) on delete set null,
+  file_name text not null,
+  storage_path text not null unique,
+  size_bytes bigint,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists session_files_client_id_idx on public.session_files (client_id, created_at);
+alter table public.session_files enable row level security;
