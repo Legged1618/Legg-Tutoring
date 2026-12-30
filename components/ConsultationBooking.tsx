@@ -18,6 +18,7 @@ export default function ConsultationBooking() {
   const [subject, setSubject] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "error" | "done">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [booked, setBooked] = useState<{ when: string; meetingUrl: string | null } | null>(null);
 
   async function loadSlots() {
     try {
@@ -64,14 +65,40 @@ export default function ConsultationBooking() {
       return;
     }
 
+    setBooked({ when: selected, meetingUrl: json.meetingUrl ?? null });
     setStatus("done");
   }
 
   if (status === "done") {
+    const when = booked
+      ? new Date(booked.when).toLocaleString("en-US", {
+          timeZone: data?.timezone,
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          timeZoneName: "short",
+        })
+      : null;
     return (
-      <p className="notice success">
-        You&apos;re booked! Check your email for the video call link.
-      </p>
+      <div className="notice success" style={{ textAlign: "left" }}>
+        <p style={{ margin: 0 }}>
+          <strong>You&apos;re booked{when ? ` for ${when}` : ""}!</strong> A confirmation is on its
+          way to your email.
+        </p>
+        {booked?.meetingUrl ? (
+          <p style={{ margin: "10px 0 0" }}>
+            At that time, join the video call here:{" "}
+            <a href={booked.meetingUrl} target="_blank" rel="noopener noreferrer">
+              {booked.meetingUrl}
+            </a>
+            . You can also find it in your portal once you sign in.
+          </p>
+        ) : (
+          <p style={{ margin: "10px 0 0" }}>The video call link will be emailed to you before the call.</p>
+        )}
+      </div>
     );
   }
 
