@@ -55,7 +55,7 @@ export default function AccountMenu({
 
           <div className="account-dropdown-links">
             {isTutor ? (
-              <Link href="/portal/admin" onClick={() => setOpen(false)}>
+              <Link href="/portal/admin/hub" onClick={() => setOpen(false)}>
                 Admin portal
               </Link>
             ) : (

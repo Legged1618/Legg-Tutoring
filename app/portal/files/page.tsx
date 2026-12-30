@@ -66,7 +66,8 @@ export default async function ClientFilesPage() {
                   <div>
                     <strong>{f.file_name}</strong>
                     <div className="meta">
-                      Posted {formatDate(new Date(f.created_at))}
+                      {f.uploaded_by === "client" ? "You sent this " : "Posted "}
+                      {formatDate(new Date(f.created_at))}
                       {f.size_bytes ? ` · ${formatBytes(f.size_bytes)}` : ""}
                     </div>
                   </div>

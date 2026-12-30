@@ -127,7 +127,7 @@ export default async function HomePage() {
 
   const secondCta = user
     ? isTutor
-      ? { href: "/portal/admin", label: "Go to admin portal" }
+      ? { href: "/portal/admin/hub", label: "Go to admin portal" }
       : { href: "/portal", label: "Go to client portal" }
     : { href: "/portal/login", label: "Existing client? Log in" };
 

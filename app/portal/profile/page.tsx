@@ -27,7 +27,7 @@ export default async function ProfilePage() {
           </div>
           <div className="portal-card" style={{ maxWidth: 480, margin: "0 auto" }}>
             <p className="notice">
-              Welcome, {TUTOR_NAME}. <Link href="/portal/admin">Go to the admin portal</Link>.
+              Welcome, {TUTOR_NAME}. <Link href="/portal/admin/hub">Go to the admin portal</Link>.
             </p>
           </div>
         </div>
