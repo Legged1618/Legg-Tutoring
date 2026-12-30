@@ -12,7 +12,7 @@ Marketing site + one system for everything: free-consultation booking (no login)
 - `app/api/*` — server-side logic: consultation availability + booking, session booking, Stripe Checkout + webhook, cancellation/refunds.
 - `supabase/schema.sql` — the database schema (clients, sessions, consultations, time_off) with row-level security. **If you already ran this once, re-run it** — it's all `if not exists`, so it only adds the new `time_off` table without touching your existing data.
 - `lib/pricing.ts` — **all rates and the late-cancellation fee live here.** Currently $65/hr flat, virtual-only, $10 late-cancellation fee.
-- `lib/availability.ts` — **your weekly working hours live here** (`WEEKLY_AVAILABILITY`), shared by both consultations and paid sessions. Currently 12pm-8pm every day, `TUTOR_TIMEZONE`. Edit to match your real schedule.
+- `lib/availability.ts` — **your weekly working hours live here** (`WEEKLY_AVAILABILITY`), shared by both consultations and paid sessions. Currently 12pm-9pm every day, `TUTOR_TIMEZONE`. Edit to match your real schedule.
 
 This is a scaffold: the structure and logic are in place, but it needs real accounts (Supabase, Stripe, Resend, Vercel) connected before it does anything live.
 

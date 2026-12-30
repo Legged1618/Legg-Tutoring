@@ -453,7 +453,7 @@ export default async function HomePage() {
               <h3>Booking</h3>
               <p>
                 Book {SESSION_MIN_NOTICE_HOURS / 24} to {BOOKING_WINDOW_DAYS} days ahead. Sessions run
-                12 PM to 8 PM Eastern, every day.
+                12 PM to 9 PM Eastern, every day.
               </p>
             </div>
           </Reveal>
