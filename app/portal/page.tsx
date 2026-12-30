@@ -48,6 +48,11 @@ export default async function PortalDashboard({
   const { windowStartKey, mondayKey, todayKey, boundaries, dayMeta, rangeLabel, prevKey, nextKey } =
     computeCalendarWindow(WINDOW_DAYS, start, now);
 
+  const { count: fileCount } = await admin
+    .from("session_files")
+    .select("id", { count: "exact", head: true })
+    .eq("client_id", client.id);
+
   const { count: unreadMessages } = await admin
     .from("messages")
     .select("id", { count: "exact", head: true })
@@ -178,6 +183,12 @@ export default async function PortalDashboard({
           <span className="inbox-card-arrow" aria-hidden="true">&rarr;</span>
         </Link>
       </div>
+
+      {fileCount ? (
+        <p className="portal-files-link">
+          <Link href="/portal/files">Session files ({fileCount}) &rarr;</Link>
+        </p>
+      ) : null}
 
       <ClientCalendarGrid
         days={days}

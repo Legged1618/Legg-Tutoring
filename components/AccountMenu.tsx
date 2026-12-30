@@ -66,6 +66,9 @@ export default function AccountMenu({
                 <Link href="/portal/messages" onClick={() => setOpen(false)}>
                   Messages
                 </Link>
+                <Link href="/portal/files" onClick={() => setOpen(false)}>
+                  Session files
+                </Link>
               </>
             )}
             <Link href="/portal/profile" onClick={() => setOpen(false)}>

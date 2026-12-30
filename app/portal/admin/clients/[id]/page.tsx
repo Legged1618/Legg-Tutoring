@@ -3,8 +3,10 @@ import { notFound, redirect } from "next/navigation";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import AdminTabs from "@/components/AdminTabs";
 import MessageThread from "@/components/MessageThread";
+import SessionFileUpload from "@/components/SessionFileUpload";
+import { fetchSessionFiles, formatBytes } from "@/lib/sessionFiles";
 import { fetchThread, markThreadRead } from "@/lib/messages";
-import { formatDate, formatWhen, sessionPaymentLabel } from "@/lib/format";
+import { formatDate, formatShort, formatWhen, sessionPaymentLabel } from "@/lib/format";
 
 export default async function AdminClientPage({
   params,
@@ -39,7 +41,7 @@ export default async function AdminClientPage({
     notFound();
   }
 
-  const [{ data: sessions }, { data: consultations }, messages] = await Promise.all([
+  const [{ data: sessions }, { data: consultations }, messages, files] = await Promise.all([
     admin
       .from("sessions")
       .select("*")
@@ -51,6 +53,7 @@ export default async function AdminClientPage({
       .eq("email", client.email)
       .order("scheduled_at", { ascending: false }),
     fetchThread(admin, client.id),
+    fetchSessionFiles(admin, client.id),
   ]);
   await markThreadRead(admin, client.id, "tutor");
 
@@ -61,6 +64,14 @@ export default async function AdminClientPage({
     .reverse();
   const past = allSessions.filter((s) => !upcoming.includes(s));
   const selfHref = `/portal/admin/clients/${client.id}`;
+
+  // Sessions a file can be attached to: anything not cancelled, newest first.
+  // Defaults to the most recent one that has already started.
+  const fileSessions = allSessions.filter((s) => ["scheduled", "completed"].includes(s.status));
+  const sessionLabels = new Map<string, string>(
+    allSessions.map((s) => [s.id, `${formatShort(new Date(s.scheduled_at))} (${s.duration_minutes} min)`])
+  );
+  const defaultFileSession = fileSessions.find((s) => new Date(s.scheduled_at).getTime() <= now)?.id;
 
   return (
     <div className="portal-shell wrap">
@@ -125,6 +136,47 @@ export default async function AdminClientPage({
             otherName={client.full_name || "Client"}
             emptyText="No messages yet."
           />
+        </section>
+      </div>
+
+      <div className="client-columns">
+        <section id="files" className="portal-card">
+          <h3>Session files</h3>
+          <p className="meta">PDFs you upload here show up on the client&apos;s Session files page.</p>
+          <SessionFileUpload
+            clientId={client.id}
+            sessions={fileSessions.map((s) => ({ id: s.id, label: sessionLabels.get(s.id)! }))}
+            defaultSessionId={defaultFileSession}
+          />
+          {files.length === 0 ? (
+            <p className="meta">No files uploaded yet.</p>
+          ) : (
+            <ul className="file-list">
+              {files.map((f) => (
+                <li key={f.id}>
+                  <div>
+                    <strong>{f.file_name}</strong>
+                    <div className="meta">
+                      {f.session_id ? `Session ${sessionLabels.get(f.session_id) ?? ""}` : "General"}
+                      {" · uploaded "}
+                      {formatShort(new Date(f.created_at))}
+                      {f.size_bytes ? ` · ${formatBytes(f.size_bytes)}` : ""}
+                    </div>
+                  </div>
+                  <div className="file-actions">
+                    <a href={`/api/session-files/${f.id}/download?view=1`} target="_blank" rel="noreferrer" className="btn btn-secondary btn-auto btn-sm">
+                      View
+                    </a>
+                    <form action={`/api/session-files/${f.id}/delete`} method="post">
+                      <button type="submit" className="link-button">
+                        Delete
+                      </button>
+                    </form>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
 
