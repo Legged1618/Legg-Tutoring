@@ -38,7 +38,7 @@ export default async function PortalDashboard({
   );
 
   if (isTutor) {
-    redirect("/portal/admin");
+    redirect("/portal/admin/hub");
   }
 
   const admin = createAdminClient();

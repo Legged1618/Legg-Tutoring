@@ -4,6 +4,7 @@ import { createClient, createAdminClient } from "@/lib/supabase/server";
 import AdminTabs from "@/components/AdminTabs";
 import MessageThread from "@/components/MessageThread";
 import SessionFileUpload from "@/components/SessionFileUpload";
+import BoardButtons from "@/components/BoardButtons";
 import { fetchSessionFiles, formatBytes } from "@/lib/sessionFiles";
 import { fetchThread, markThreadRead } from "@/lib/messages";
 import { formatDate, formatShort, formatWhen, sessionPaymentLabel } from "@/lib/format";
@@ -101,6 +102,12 @@ export default async function AdminClientPage({
             {client.approved ? "Approved to book sessions" : "Not approved to book sessions"}
           </div>
         </div>
+        <div className="row-actions">
+          <BoardButtons student={client.full_name || client.email} showExport />
+          <Link href={`/portal/admin/messages?c=${client.id}`} className="btn btn-secondary btn-auto btn-sm">
+            Message
+          </Link>
+        </div>
         <form action={`/api/clients/${client.id}/approval?next=${encodeURIComponent(selfHref)}`} method="post">
           <input type="hidden" name="approved" value={client.approved ? "false" : "true"} />
           <button className={client.approved ? "btn btn-secondary btn-auto" : "btn btn-auto"} type="submit">
@@ -132,9 +139,11 @@ export default async function AdminClientPage({
           <MessageThread
             messages={messages}
             viewer="tutor"
-            action={`/api/clients/${client.id}/messages`}
+            action={`/api/clients/${client.id}/messages?next=${encodeURIComponent(`${selfHref}#messages`)}`}
             otherName={client.full_name || "Client"}
-            emptyText="No messages yet."
+            sessionOptions={fileSessions.slice(0, 20).map((s) => ({ id: s.id, label: `${sessionLabels.get(s.id)} session` }))}
+            clientId={client.id}
+            emptyText="No messages yet. You can attach a PDF to any message."
           />
         </section>
       </div>
@@ -158,6 +167,7 @@ export default async function AdminClientPage({
                     <strong>{f.file_name}</strong>
                     <div className="meta">
                       {f.session_id ? `Session ${sessionLabels.get(f.session_id) ?? ""}` : "General"}
+                      {f.uploaded_by === "client" ? " · sent by the client" : f.message_id ? " · sent in a message" : ""}
                       {" · uploaded "}
                       {formatShort(new Date(f.created_at))}
                       {f.size_bytes ? ` · ${formatBytes(f.size_bytes)}` : ""}

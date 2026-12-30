@@ -141,7 +141,8 @@ create table if not exists public.messages (
   client_id uuid not null references public.clients (id) on delete cascade,
   session_id uuid references public.sessions (id) on delete set null,
   sender text not null check (sender in ('client', 'tutor')),
-  body text not null check (length(body) between 1 and 5000),
+  -- empty when the message is only an attachment
+  body text not null check (length(body) <= 5000),
   read_at timestamptz,
   created_at timestamptz not null default now()
 );
@@ -192,3 +193,10 @@ create table if not exists public.session_files (
 
 create index if not exists session_files_client_id_idx on public.session_files (client_id, created_at);
 alter table public.session_files enable row level security;
+
+-- Message attachments (also in migrations/2026-12-31-message-attachments.sql).
+alter table public.session_files
+  add column if not exists message_id uuid references public.messages (id) on delete set null,
+  add column if not exists uploaded_by text not null default 'tutor' check (uploaded_by in ('client', 'tutor'));
+
+create index if not exists session_files_message_id_idx on public.session_files (message_id);

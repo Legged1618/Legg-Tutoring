@@ -14,6 +14,9 @@ export type SessionFile = {
   storage_path: string;
   size_bytes: number | null;
   created_at: string;
+  /** Set once the message-attachments SQL has run. */
+  message_id?: string | null;
+  uploaded_by?: "client" | "tutor";
 };
 
 export async function fetchSessionFiles(admin: SupabaseClient, clientId: string): Promise<SessionFile[]> {

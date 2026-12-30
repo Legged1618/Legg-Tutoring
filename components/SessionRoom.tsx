@@ -17,6 +17,7 @@ export default function SessionRoom({
   isTutor,
   backHref,
   backLabel,
+  tutorTools,
 }: {
   heading: string;
   scheduledAt: Date;
@@ -29,6 +30,8 @@ export default function SessionRoom({
   isTutor: boolean;
   backHref: string;
   backLabel: string;
+  /** Tutor only: board and follow-up shortcuts under the join button. */
+  tutorTools?: React.ReactNode;
 }) {
   const when = scheduledAt.toLocaleString("en-US", {
     timeZone: TUTOR_TIMEZONE,
@@ -90,6 +93,8 @@ export default function SessionRoom({
           )}
         </div>
       )}
+
+      {isTutor && tutorTools && <div className="session-tools">{tutorTools}</div>}
 
       <p style={{ textAlign: "center", marginTop: 20 }}>
         <Link href={backHref} className="cal-today-link">

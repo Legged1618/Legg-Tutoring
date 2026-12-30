@@ -183,7 +183,7 @@ export default async function AdminCalendarPage({
         todayKey={todayKey}
       />
 
-      <div className="time-off-panel">
+      <div className="time-off-panel" id="time-off">
         <div className="section-head sub">
           <h3>Time off</h3>
           <p>Block a day (or stretch of days) off your own schedule. Doesn&apos;t touch anything already booked.</p>
