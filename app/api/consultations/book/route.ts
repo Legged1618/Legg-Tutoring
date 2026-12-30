@@ -12,8 +12,10 @@ import {
 import { fetchBusyIntervals } from "@/lib/busyIntervals";
 import { setClientApproval } from "@/lib/clients";
 import {
+  sendConsultationAlertToTutor,
   sendConsultationConfirmationToClient,
 } from "@/lib/email";
+import { consultationMeetingUrl } from "@/lib/consultationMeeting";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -95,20 +97,33 @@ export async function POST(request: Request) {
 
   const origin = new URL(request.url).origin;
 
+  let clientEmailProblem: string | undefined;
   try {
     await sendConsultationConfirmationToClient(details, origin);
   } catch (err) {
-    // Booking already succeeded; don't fail the request over email delivery.
+    // Booking already succeeded; don't fail the request over email delivery,
+    // but tell the tutor so the client isn't left without a link.
+    clientEmailProblem = err instanceof Error ? err.message : String(err);
     console.error("Consultation email failed to send", err);
   }
 
-  after(() =>
-    notifyTutor({
-      title: "New consultation booked",
+  after(async () => {
+    await notifyTutor({
+      title: clientEmailProblem ? "New consultation (client email failed)" : "New consultation booked",
       body: `${consultation.full_name}, ${formatShort(new Date(consultation.scheduled_at))}`,
       url: "/portal/admin",
-    })
-  );
+    });
+    try {
+      await sendConsultationAlertToTutor(details, origin, clientEmailProblem);
+    } catch (err) {
+      console.error("Tutor consultation alert email failed", err);
+    }
+  });
 
-  return NextResponse.json({ consultation });
+  // The booking screen shows the link right away, so the client has it
+  // even if the confirmation email is slow or lands in spam.
+  return NextResponse.json({
+    consultation: { id: consultation.id, scheduled_at: consultation.scheduled_at },
+    meetingUrl: consultationMeetingUrl(),
+  });
 }
