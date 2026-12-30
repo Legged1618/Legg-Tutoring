@@ -5,7 +5,7 @@ import { useState } from "react";
 /**
  * Course finder for nearby campuses: pick a school, see the math courses
  * students there most often need help with, by catalog number. Lists match
- * the campus flyers (statistics left out on purpose).
+ * the v3 campus flyers.
  */
 
 type Campus = { id: string; name: string; courses: [string, string][] };
@@ -30,11 +30,13 @@ const CAMPUSES: Campus[] = [
     id: "radford",
     name: "Radford",
     courses: [
-      ["MATH 169", "Calculus I with Integrated Precalculus"],
+      ["MATH 125", "Precalculus I"],
+      ["MATH 169", "Calculus I with Precalculus"],
       ["MATH 171", "Calculus I"],
       ["MATH 172", "Calculus II"],
       ["MATH 271", "Calculus III"],
       ["MATH 260", "Linear Algebra"],
+      ["MATH 346", "Differential Equations"],
       ["MATH 142", "Discrete Mathematics"],
     ],
   },
@@ -43,19 +45,20 @@ const CAMPUSES: Campus[] = [
     name: "Roanoke College",
     courses: [
       ["MATH 111", "Math Models for Management"],
-      ["MATH 115", "Quantitative Biology"],
       ["MATH 121", "Calculus I"],
       ["MATH 122", "Calculus II"],
-      ["MATH 201", "Linear Algebra"],
-      ["MATH 131", "Discrete Mathematics"],
       ["MATH 321", "Vector Calculus"],
+      ["MATH 201", "Linear Algebra"],
       ["MATH 331", "Differential Equations"],
+      ["MATH 131", "Discrete Mathematics"],
     ],
   },
   {
     id: "hollins",
     name: "Hollins",
     courses: [
+      ["MATH 100", "Intro to Quantitative Reasoning"],
+      ["MATH 105", "Quantitative Reasoning"],
       ["MATH 130", "Modeling with Precalculus"],
       ["MATH 140", "Precalculus"],
       ["MATH 241", "Calculus I"],
@@ -68,10 +71,11 @@ const CAMPUSES: Campus[] = [
     id: "vwcc",
     name: "Virginia Western",
     courses: [
-      ["MTH 161", "Precalculus I"],
-      ["MTH 162", "Precalculus II"],
-      ["MTH 263", "Calculus I"],
-      ["MTH 264", "Calculus II"],
+      ["MTH 154", "Quantitative Reasoning"],
+      ["MTH 161 & 162", "Precalculus I & II"],
+      ["MTH 167", "Precalculus with Trigonometry"],
+      ["MTH 261 & 262", "Applied Calculus I & II"],
+      ["MTH 263 & 264", "Calculus I & II"],
       ["MTH 265", "Calculus III"],
       ["MTH 266", "Linear Algebra"],
       ["MTH 267", "Differential Equations"],
