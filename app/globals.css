@@ -2687,3 +2687,45 @@ header {
 .flyer-table td:first-child { text-align: left; }
 .flyer-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); font-weight: 600; }
 .flyer-table tfoot td { font-weight: 600; border-bottom: none; border-top: 2px solid var(--rule); }
+
+/* ---------- Campus course finder ---------- */
+.campus-block { margin-top: 56px; }
+.campus-block .section-head { margin-bottom: 22px; }
+.campus-courses {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 24px 26px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.campus-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.campus-tab {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.campus-tab:hover { border-color: var(--teal); }
+.campus-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.campus-course-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 22px;
+}
+.campus-course-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.campus-code { font-weight: 700; color: var(--teal); font-size: 0.95rem; letter-spacing: 0.02em; }
+.campus-title { color: var(--ink-soft); font-size: 0.92rem; }
+.campus-fine { margin-top: 16px; font-size: 0.78rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .campus-course-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .campus-course-list { grid-template-columns: 1fr; } }

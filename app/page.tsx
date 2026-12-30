@@ -6,6 +6,7 @@ import HeroSlideshow from "@/components/HeroSlideshow";
 import ProfileAvatar from "@/components/ProfileAvatar";
 import ArticleArt, { type ArticleArtKind } from "@/components/ArticleArt";
 import Reveal from "@/components/Reveal";
+import CampusCourses from "@/components/CampusCourses";
 import { createClient } from "@/lib/supabase/server";
 import { PRICING, CANCELLATION_WINDOW_HOURS, sessionPriceCents } from "@/lib/pricing";
 import { BOOKING_WINDOW_DAYS, SESSION_MIN_NOTICE_HOURS } from "@/lib/availability";
@@ -147,13 +148,14 @@ export default async function HomePage() {
                 content: (
                   <div className="hero-grid">
                     <div className="hero-copy">
-                      <span className="eyebrow">Virtual math tutoring for college students</span>
+                      <span className="eyebrow">Online math tutoring &middot; Southwest Virginia colleges</span>
                       <h1 className="hero-title">Mathematics, Personalized</h1>
                       <p className="lede">
                         {/* DRAFT copy for Ed to edit */}
                         One-on-one help with calculus, linear algebra, differential equations and the
-                        rest of your college math. Bring the problem set; we&apos;ll work through it
-                        together.
+                        rest of your college math, for students at Virginia Tech, Radford, Roanoke
+                        College, Hollins, Virginia Western and beyond. Bring the problem set;
+                        we&apos;ll work through it together.
                       </p>
                       <div className="hero-cta-row">
                         <Link href="/consultation" className="btn">
@@ -209,7 +211,8 @@ export default async function HomePage() {
                       <span className="eyebrow">Courses</span>
                       <h2 className="hero-title">Precalculus through upper-level math</h2>
                       <p className="lede">
-                        The courses that show up on almost every STEM and business degree plan.
+                        Look up your course by its number at Virginia Tech, Radford, Roanoke College,
+                        Hollins or Virginia Western.
                       </p>
                       <div className="hero-cta-row">
                         <a href="#subjects" className="btn btn-secondary">
@@ -291,7 +294,7 @@ export default async function HomePage() {
               <strong>{dollars(hourly)}</strong> per hour for sessions
             </li>
             <li>
-              <strong>Online</strong> from anywhere in the U.S.
+              <strong>Roanoke</strong> based, online from anywhere
             </li>
           </ul>
         </div>
@@ -349,10 +352,21 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          {/* DRAFT copy for Ed to edit: campus course finder */}
+          <div className="campus-block" id="campus-courses">
+            <Reveal className="section-head">
+              <h2>Find your course</h2>
+              <p>Pick your school to see the math courses I tutor there, by catalog number.</p>
+            </Reveal>
+            <Reveal>
+              <CampusCourses />
+            </Reveal>
+          </div>
           <Reveal className="subject-note">
             <p>
-              Don&apos;t see your course? Ask about it in your free consultation. High school
-              students taking Algebra II through AP Calculus are welcome too.
+              Don&apos;t see your school or course? Ask about it in your free consultation. Students
+              anywhere in the U.S., and high schoolers taking Algebra II through AP Calculus, are
+              welcome too.
             </p>
           </Reveal>
         </div>
