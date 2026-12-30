@@ -48,6 +48,14 @@ export default async function AdminPage() {
           </p>
         </div>
 
+        {!meetingUrl && (
+          <p className="notice error portal-banner">
+            No video call link is set, so clients have no way to join a consultation. In Vercel, add
+            your Google Meet link as <code>CONSULTATION_MEETING_URL</code> (it must start with
+            https://), then redeploy.
+          </p>
+        )}
+
         <div className="session-list">
           {(pending ?? []).length === 0 && <p className="empty-state">Nothing pending.</p>}
           {(pending ?? []).map((c: Record<string, any>) => (
