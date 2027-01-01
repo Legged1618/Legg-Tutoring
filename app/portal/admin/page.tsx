@@ -66,7 +66,12 @@ export default async function AdminPage() {
                   {formatWhen(new Date(c.scheduled_at))} &middot; {c.email}
                   {c.phone ? ` · ${c.phone}` : ""}
                 </div>
-                {c.subject && <div className="meta">Subject: {c.subject}</div>}
+                {c.subject && <div className="meta">Course: {c.subject}</div>}
+                {c.notes && (
+                  <div className="meta consult-challenges">
+                    <strong>Current challenges:</strong> {c.notes}
+                  </div>
+                )}
               </div>
               <div className="row-actions">
                 {meetingUrl && (

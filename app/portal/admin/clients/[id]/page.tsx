@@ -241,8 +241,12 @@ export default async function AdminClientPage({
               <div className="meta">
                 {c.status.replaceAll("_", " ")} &middot; outcome: {c.outcome.replaceAll("_", " ")}
               </div>
-              {c.subject && <div className="meta">Subject: {c.subject}</div>}
-              {c.notes && <div className="meta">Notes: {c.notes}</div>}
+              {c.subject && <div className="meta">Course: {c.subject}</div>}
+              {c.notes && (
+                <div className="meta consult-challenges">
+                  <strong>Current challenges:</strong> {c.notes}
+                </div>
+              )}
             </div>
           </div>
         ))}

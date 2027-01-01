@@ -23,8 +23,8 @@ export default function ConsultationPage() {
           </p>
           <h2>What we&apos;ll talk about</h2>
           <ul className="check-list">
-            <li>The class or subject, and where things stand right now</li>
-            <li>What&apos;s been hard, and what the goal is</li>
+            <li>What&apos;s giving you trouble right now, and what the goal is</li>
+            <li>The course you&apos;re in, and where things stand in it</li>
             <li>Upcoming tests or deadlines</li>
             <li>How sessions work, and a schedule that fits</li>
           </ul>

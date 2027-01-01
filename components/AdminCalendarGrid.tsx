@@ -261,13 +261,13 @@ export default function AdminCalendarGrid({
             )}
             {selectedEntry.subject && (
               <>
-                <dt>Subject</dt>
+                <dt>{selectedEntry.kind === "consultation" ? "Course" : "Subject"}</dt>
                 <dd>{selectedEntry.subject}</dd>
               </>
             )}
             {selectedEntry.notes && (
               <>
-                <dt>Notes</dt>
+                <dt>{selectedEntry.kind === "consultation" ? "Current challenges" : "Notes"}</dt>
                 <dd>{selectedEntry.notes}</dd>
               </>
             )}

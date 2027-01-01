@@ -105,8 +105,8 @@ export async function sendConsultationAlertToTutor(
     "",
     `Email: ${c.email}`,
     c.phone ? `Phone: ${c.phone}` : null,
-    c.subject ? `Needs help with: ${c.subject}` : null,
-    c.notes ? `Notes: ${c.notes}` : null,
+    c.subject ? `Course: ${c.subject}` : null,
+    c.notes ? `\nWhat's giving them trouble right now:\n${c.notes}\n` : null,
     "",
     meetingUrl
       ? `Video call: ${meetingUrl}`
