@@ -20,6 +20,30 @@ function fromAddress(): string {
   return process.env.EMAIL_FROM || "Legg Tutoring <onboarding@resend.dev>";
 }
 
+type Outgoing = { to: string; subject: string; text: string };
+
+/**
+ * Resend's SDK doesn't throw when an email is refused (unverified sender,
+ * bad address, rate limit): it returns { error }. Turn that into a thrown
+ * error so callers' try/catch actually sees the failure and can report it.
+ */
+async function send(msg: Outgoing): Promise<void> {
+  const { error } = await getResend().emails.send({ from: fromAddress(), ...msg });
+  if (error) {
+    throw new Error(`Resend refused the email to ${msg.to}: ${error.message}`);
+  }
+}
+
+/**
+ * Where tutor alert emails go: TUTOR_ALERT_EMAIL if set, otherwise the admin
+ * login address (TUTOR_EMAIL). Set TUTOR_ALERT_EMAIL to "off" to stop them.
+ */
+export function tutorAlertAddress(): string | null {
+  const raw = (process.env.TUTOR_ALERT_EMAIL || process.env.TUTOR_EMAIL || "").trim();
+  if (!raw || raw.toLowerCase() === "off") return null;
+  return raw;
+}
+
 export type ConsultationDetails = {
   id: string;
   fullName: string;
@@ -45,8 +69,7 @@ ${meetingUrl}
 
 It works on a laptop, tablet or phone with a camera.`
     : "You'll get the video call link by email before the call. It works on a laptop, tablet or phone with a camera.";
-  await getResend().emails.send({
-    from: fromAddress(),
+  await send({
     to: c.email,
     subject: "Your free consultation is booked — Legg Tutoring",
     text: `Hi ${c.fullName},
@@ -66,6 +89,41 @@ Legg Tutoring`,
   });
 }
 
+/** Alert to the tutor that someone booked a free consultation. */
+export async function sendConsultationAlertToTutor(
+  c: ConsultationDetails,
+  origin: string,
+  clientEmailProblem?: string
+) {
+  const to = tutorAlertAddress();
+  if (!to) return;
+  const meetingUrl = consultationMeetingUrl();
+  const lines = [
+    `${c.fullName} booked a free consultation for:`,
+    "",
+    formatWhen(c.scheduledAt),
+    "",
+    `Email: ${c.email}`,
+    c.phone ? `Phone: ${c.phone}` : null,
+    c.subject ? `Needs help with: ${c.subject}` : null,
+    c.notes ? `Notes: ${c.notes}` : null,
+    "",
+    meetingUrl
+      ? `Video call: ${meetingUrl}`
+      : "No video call link is set. Add CONSULTATION_MEETING_URL in Vercel and redeploy, or the client has no way to join.",
+    clientEmailProblem
+      ? `\nThe client's confirmation email did NOT send: ${clientEmailProblem}`
+      : null,
+    "",
+    `Consultations tab: ${origin}/portal/admin`,
+  ].filter((l): l is string => l !== null);
+  await send({
+    to,
+    subject: `New consultation: ${c.fullName}, ${formatWhen(c.scheduledAt)}`,
+    text: lines.join("\n"),
+  });
+}
+
 export type SessionDetails = {
   id: string;
   scheduledAt: Date;
@@ -79,8 +137,7 @@ export type SessionDetails = {
 export async function sendSessionConfirmationToClient(s: SessionDetails, origin: string) {
   const when = formatWhen(s.scheduledAt);
   const roomUrl = `${origin}/portal/session/${s.id}`;
-  await getResend().emails.send({
-    from: fromAddress(),
+  await send({
     to: s.clientEmail,
     subject: "Your session is confirmed!",
     text: `Hello${s.clientName ? ` ${s.clientName}` : ""},
@@ -105,8 +162,7 @@ export async function sendNewMessageToClient(
   c: { clientName: string | null; clientEmail: string },
   origin: string
 ) {
-  await getResend().emails.send({
-    from: fromAddress(),
+  await send({
     to: c.clientEmail,
     subject: "You have a new message from Legg Tutoring",
     text: `Hello${c.clientName ? ` ${c.clientName}` : ""},

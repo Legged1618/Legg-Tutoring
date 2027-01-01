@@ -1,5 +1,6 @@
 import type { MessageSender, ThreadMessage } from "@/lib/messages";
 import { formatDay, formatTime } from "@/lib/format";
+import { formatBytes } from "@/lib/sessionFiles";
 import ThreadScroller from "@/components/ThreadScroller";
 import MessageComposer from "@/components/MessageComposer";
 
@@ -16,6 +17,8 @@ export default function MessageThread({
   sessionOptions,
   defaultSessionId,
   emptyText,
+  clientId,
+  placeholder,
 }: {
   messages: ThreadMessage[];
   viewer: MessageSender;
@@ -25,6 +28,9 @@ export default function MessageThread({
   sessionOptions?: { id: string; label: string }[];
   defaultSessionId?: string;
   emptyText: string;
+  /** Tutor side: the client whose folder attachments upload into. */
+  clientId?: string;
+  placeholder?: string;
 }) {
   let lastDay = "";
 
@@ -43,7 +49,20 @@ export default function MessageThread({
               {showDay && <div className="message-day">{day}</div>}
               <div className={`message-bubble${mine ? " mine" : ""}`}>
                 {m.sessionLabel && <div className="message-tag">About the {m.sessionLabel}</div>}
-                <div className="message-body">{m.body}</div>
+                {m.body && <div className="message-body">{m.body}</div>}
+                {m.attachments.map((a) => (
+                  <a
+                    key={a.id}
+                    href={`/api/session-files/${a.id}/download?view=1`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="message-attachment"
+                  >
+                    <span className="attachment-icon" aria-hidden="true">PDF</span>
+                    <span className="attachment-name">{a.fileName}</span>
+                    {a.sizeBytes ? <span className="attachment-size">{formatBytes(a.sizeBytes)}</span> : null}
+                  </a>
+                ))}
                 <div className="message-meta">
                   {mine ? "You" : otherName} &middot; {formatTime(at)}
                   {mine && viewer === "tutor" && m.readAt ? " · Seen" : ""}
@@ -54,7 +73,13 @@ export default function MessageThread({
         })}
       </ThreadScroller>
 
-      <MessageComposer action={action} sessionOptions={sessionOptions} defaultSessionId={defaultSessionId} />
+      <MessageComposer
+        action={action}
+        sessionOptions={sessionOptions}
+        defaultSessionId={defaultSessionId}
+        clientId={clientId}
+        placeholder={placeholder}
+      />
     </div>
   );
 }

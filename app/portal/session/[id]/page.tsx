@@ -1,7 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { joinWindowState, sessionMeetingUrl } from "@/lib/sessionMeeting";
+import Link from "next/link";
 import SessionRoom from "@/components/SessionRoom";
+import BoardButtons from "@/components/BoardButtons";
 
 export default async function SessionRoomPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -56,8 +58,21 @@ export default async function SessionRoomPage({ params }: { params: Promise<{ id
       windowState={windowState}
       meetingUrl={meetingUrl}
       isTutor={isTutor}
-      backHref={isTutor ? "/portal/admin/calendar" : "/portal"}
-      backLabel={isTutor ? "Back to calendar" : "Back to your sessions"}
+      backHref={isTutor ? "/portal/admin/hub" : "/portal"}
+      backLabel={isTutor ? "Back to the hub" : "Back to your sessions"}
+      tutorTools={
+        isTutor ? (
+          <>
+            <BoardButtons student={clientLabel} showExport />
+            <Link href={`/portal/admin/messages?c=${session.client_id}`} className="btn btn-secondary btn-auto btn-sm">
+              Message
+            </Link>
+            <Link href={`/portal/admin/clients/${session.client_id}#files`} className="btn btn-secondary btn-auto btn-sm">
+              Upload PDF
+            </Link>
+          </>
+        ) : null
+      }
     />
   );
 }

@@ -14,6 +14,7 @@ import { computeCalendarWindow, dateKeyFor } from "@/lib/calendarWindow";
 import ClientCalendarGrid, { type ClientCalendarDay } from "@/components/ClientCalendarGrid";
 import LiveRefresh from "@/components/LiveRefresh";
 import { formatDay, formatTime } from "@/lib/format";
+import { consultationMeetingUrl } from "@/lib/consultationMeeting";
 
 const WINDOW_DAYS = 28;
 
@@ -37,7 +38,7 @@ export default async function PortalDashboard({
   );
 
   if (isTutor) {
-    redirect("/portal/admin");
+    redirect("/portal/admin/hub");
   }
 
   const admin = createAdminClient();
@@ -47,6 +48,11 @@ export default async function PortalDashboard({
   const now = new Date();
   const { windowStartKey, mondayKey, todayKey, boundaries, dayMeta, rangeLabel, prevKey, nextKey } =
     computeCalendarWindow(WINDOW_DAYS, start, now);
+
+  const { count: fileCount } = await admin
+    .from("session_files")
+    .select("id", { count: "exact", head: true })
+    .eq("client_id", client.id);
 
   const { count: unreadMessages } = await admin
     .from("messages")
@@ -65,6 +71,21 @@ export default async function PortalDashboard({
     .order("scheduled_at", { ascending: true })
     .limit(1)
     .maybeSingle();
+
+  // A free consultation still ahead (or under way), matched by email since
+  // consultations are booked before the person has a portal account.
+  const { data: nextConsultation } = user.email
+    ? await admin
+        .from("consultations")
+        .select("id, scheduled_at, duration_minutes")
+        .eq("email", user.email)
+        .eq("status", "scheduled")
+        .gte("scheduled_at", new Date(now.getTime() - 45 * 60000).toISOString())
+        .order("scheduled_at", { ascending: true })
+        .limit(1)
+        .maybeSingle()
+    : { data: null };
+  const consultationLink = consultationMeetingUrl();
 
   const { data: sessions } = await admin
     .from("sessions")
@@ -142,6 +163,26 @@ export default async function PortalDashboard({
         </p>
       )}
 
+      {nextConsultation && (
+        <div className="next-card portal-banner">
+          <span className="next-card-eyebrow">Free consultation</span>
+          <strong className="next-card-when">{formatDay(new Date(nextConsultation.scheduled_at))}</strong>
+          <span className="next-card-time">
+            {formatTime(new Date(nextConsultation.scheduled_at))} &middot;{" "}
+            {nextConsultation.duration_minutes ?? 15} min video call
+          </span>
+          <div className="next-card-actions">
+            {consultationLink ? (
+              <a href={consultationLink} target="_blank" rel="noopener noreferrer" className="btn btn-auto btn-sm">
+                Join video call
+              </a>
+            ) : (
+              <span className="next-card-time">The call link will be emailed to you before the call.</span>
+            )}
+          </div>
+        </div>
+      )}
+
       <div className="portal-summary">
         {nextSession ? (
           <div className="next-card">
@@ -178,6 +219,12 @@ export default async function PortalDashboard({
           <span className="inbox-card-arrow" aria-hidden="true">&rarr;</span>
         </Link>
       </div>
+
+      {fileCount ? (
+        <p className="portal-files-link">
+          <Link href="/portal/files">Session files ({fileCount}) &rarr;</Link>
+        </p>
+      ) : null}
 
       <ClientCalendarGrid
         days={days}

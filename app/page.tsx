@@ -128,7 +128,7 @@ export default async function HomePage() {
 
   const secondCta = user
     ? isTutor
-      ? { href: "/portal/admin", label: "Go to admin portal" }
+      ? { href: "/portal/admin/hub", label: "Go to admin portal" }
       : { href: "/portal", label: "Go to client portal" }
     : { href: "/portal/login", label: "Existing client? Log in" };
 
@@ -477,7 +477,7 @@ export default async function HomePage() {
               <h3>Booking</h3>
               <p>
                 Book {SESSION_MIN_NOTICE_HOURS / 24} to {BOOKING_WINDOW_DAYS} days ahead. Sessions run
-                1 PM to 9 PM Eastern, every day.
+                12 PM to 9 PM Eastern, every day.
               </p>
             </div>
           </Reveal>

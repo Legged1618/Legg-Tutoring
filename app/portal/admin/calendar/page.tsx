@@ -162,6 +162,12 @@ export default async function AdminCalendarPage({
   return (
     <div className="portal-shell wrap">
       <AdminTabs />
+      {!meetingUrl && (
+        <p className="notice error portal-banner">
+          No video call link is set, so consultations and sessions have no Join button. Add your
+          Google Meet link in Vercel as <code>CONSULTATION_MEETING_URL</code>, then redeploy.
+        </p>
+      )}
       <div className="section-head">
         <h2>Calendar</h2>
         <p>Click a day to see what&apos;s on it, then click a booking to manage it.</p>
@@ -177,7 +183,7 @@ export default async function AdminCalendarPage({
         todayKey={todayKey}
       />
 
-      <div className="time-off-panel">
+      <div className="time-off-panel" id="time-off">
         <div className="section-head sub">
           <h3>Time off</h3>
           <p>Block a day (or stretch of days) off your own schedule. Doesn&apos;t touch anything already booked.</p>

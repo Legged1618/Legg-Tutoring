@@ -116,7 +116,7 @@ export default async function AdminNotificationsPage() {
     <div className="portal-shell wrap">
       <AdminTabs />
       <div className="section-head">
-        <h2>Notifications</h2>
+        <h2>Activity and alerts</h2>
         <p>
           Booking activity from the last {LOOKBACK_DAYS} days.
         </p>

@@ -61,7 +61,7 @@ export default async function ClientMessagesPage({
         otherName={TUTOR_NAME}
         sessionOptions={sessionOptions}
         defaultSessionId={defaultSessionId}
-        emptyText="No messages yet. Ask anything below."
+        emptyText="No messages yet. Ask anything below. You can attach a PDF of your homework too."
       />
     </div>
   );
