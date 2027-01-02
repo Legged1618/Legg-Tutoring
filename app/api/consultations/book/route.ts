@@ -28,6 +28,12 @@ export async function POST(request: Request) {
     scheduledAt: string;
   };
 
+  // Public endpoint: trim and cap the free-text fields.
+  const clip = (v: unknown, max: number) =>
+    typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
+  const courseLine = clip(subject, 300);
+  const challenges = clip(notes, 2000);
+
   if (!fullName || !email || !scheduledAt) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
   }
@@ -56,8 +62,9 @@ export async function POST(request: Request) {
       full_name: fullName,
       email,
       phone: phone || null,
-      subject: subject || null,
-      notes: notes || null,
+      // subject = school + course line; notes = the student's current challenges.
+      subject: courseLine,
+      notes: challenges,
       scheduled_at: slot.toISOString(),
       source: cleanFlyerCode((await cookies()).get(FLYER_SOURCE_COOKIE)?.value),
     })
@@ -72,7 +79,7 @@ export async function POST(request: Request) {
         { status: 409 }
       );
     }
-    return NextResponse.json({ error: "Could not book the consultation." }, { status: 500 });
+    return NextResponse.json({ error: "Could not book the intro call." }, { status: 500 });
   }
 
   // Every consultation is auto-approved immediately -- no manual review gate
@@ -109,7 +116,7 @@ export async function POST(request: Request) {
 
   after(async () => {
     await notifyTutor({
-      title: clientEmailProblem ? "New consultation (client email failed)" : "New consultation booked",
+      title: clientEmailProblem ? "New intro call (client email failed)" : "New intro call booked",
       body: `${consultation.full_name}, ${formatShort(new Date(consultation.scheduled_at))}`,
       url: "/portal/admin",
     });

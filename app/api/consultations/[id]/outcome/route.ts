@@ -35,7 +35,7 @@ export async function POST(
     .maybeSingle();
 
   if (fetchError || !consultation) {
-    return NextResponse.json({ error: "Consultation not found." }, { status: 404 });
+    return NextResponse.json({ error: "Intro call not found." }, { status: 404 });
   }
 
   await admin

@@ -3259,3 +3259,14 @@ header {
 @media (max-width: 860px) {
   .hub-grid { grid-template-columns: 1fr; }
 }
+
+/* Consultation booking: the student's own words on what's hard right now. */
+.consult-challenges {
+  white-space: pre-wrap;
+  margin-top: 4px;
+}
+
+.field-optional {
+  font-weight: 400;
+  opacity: 0.7;
+}

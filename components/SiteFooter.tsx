@@ -15,7 +15,7 @@ export default function SiteFooter() {
         <nav className="site-footer-links" aria-label="Footer">
           <Link href="/about">About</Link>
           <Link href="/#pricing">Pricing &amp; policies</Link>
-          <Link href="/consultation">Book a free consultation</Link>
+          <Link href="/consultation">Book a free intro call</Link>
           <Link href="/portal/login">Client login</Link>
         </nav>
       </div>

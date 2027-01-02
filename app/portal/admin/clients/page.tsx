@@ -78,7 +78,7 @@ export default async function AdminClientsPage() {
       <AdminTabs />
       <div className="section-head">
         <h2>Manage clients</h2>
-        <p>Everyone who&apos;s ever logged in or booked a consultation, sorted by where they stand.</p>
+        <p>Everyone who&apos;s ever logged in or booked an intro call, sorted by where they stand.</p>
       </div>
 
       <div className="section-head sub">
@@ -92,7 +92,7 @@ export default async function AdminClientsPage() {
       </div>
 
       <div className="section-head sub">
-        <h3>Booked a consultation, not yet approved ({bookedNotApproved.length})</h3>
+        <h3>Booked an intro call, not yet approved ({bookedNotApproved.length})</h3>
       </div>
       <div className="session-list">
         {bookedNotApproved.length === 0 && <p className="empty-state">No one yet.</p>}
@@ -102,7 +102,7 @@ export default async function AdminClientsPage() {
       </div>
 
       <div className="section-head sub">
-        <h3>Signed up only, no consultation on file ({signedUpOnly.length})</h3>
+        <h3>Signed up only, no intro call on file ({signedUpOnly.length})</h3>
       </div>
       <div className="session-list">
         {signedUpOnly.length === 0 && <p className="empty-state">No one yet.</p>}

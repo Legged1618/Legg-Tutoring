@@ -131,7 +131,7 @@ export default async function AdminHubPage() {
         end: new Date(start.getTime() + CONSULTATION_DURATION_MINUTES * 60000),
         name: c.full_name,
         clientId: clientByEmail.get(String(c.email).toLowerCase())?.id ?? null,
-        detail: `Free ${CONSULTATION_DURATION_MINUTES} min consultation${c.subject ? ` · ${c.subject}` : ""}`,
+        detail: `Free ${CONSULTATION_DURATION_MINUTES} min intro call${c.subject ? ` · ${c.subject}` : ""}`,
         roomHref: null,
         meetingUrl: consultMeet,
       };
@@ -187,7 +187,7 @@ export default async function AdminHubPage() {
     })),
     ...((pendingOutcomes ?? []) as Record<string, any>[]).map((c) => ({
       key: `o-${c.id}`,
-      title: `Mark ${c.full_name}'s consultation`,
+      title: `Mark ${c.full_name}'s intro call`,
       detail: `Was ${formatShort(new Date(c.scheduled_at))}. Good fit or Not a fit?`,
       href: "/portal/admin",
       action: "Review",
@@ -298,7 +298,7 @@ export default async function AdminHubPage() {
                 {list.map((b) => (
                   <li key={b.key}>
                     <span className="hub-time">{formatTime(b.start)}</span>
-                    <span className={`hub-kind ${b.kind}`}>{b.kind === "session" ? "Session" : "Consult"}</span>
+                    <span className={`hub-kind ${b.kind}`}>{b.kind === "session" ? "Session" : "Intro"}</span>
                     <span className="hub-who">
                       {b.clientId ? <Link href={`/portal/admin/clients/${b.clientId}`}>{b.name}</Link> : b.name}
                     </span>
