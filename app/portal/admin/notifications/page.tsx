@@ -71,7 +71,7 @@ export default async function AdminNotificationsPage() {
     activity.push({
       id: `consultation-new-${c.id}`,
       at: c.created_at,
-      summary: `New consultation booked: ${c.full_name}`,
+      summary: `New intro call booked: ${c.full_name}`,
       detail: `${c.email} · scheduled for ${formatWhen(new Date(c.scheduled_at))}`,
     });
   }

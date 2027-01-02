@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ConsultationBooking from "@/components/ConsultationBooking";
-import { PRICING } from "@/lib/pricing";
 
 export const metadata: Metadata = {
-  title: "Book a free consultation | Legg Tutoring",
+  title: "Book a free intro call | Legg Tutoring",
   description: "Book a free 15-minute video call with Legg Tutoring.",
 };
 
@@ -16,15 +15,15 @@ export default function ConsultationPage() {
       <div className="consult-shell wrap">
         <aside className="consult-note">
           <span className="eyebrow">Free &middot; 15 minutes &middot; By video</span>
-          <h1>Book a free consultation</h1>
+          <h1>Book a free intro call</h1>
           <p>
             A quick video call so we can meet face to face before any sessions are booked.
-            The call is free, with no commitment. Tutoring sessions after it are paid, ${PRICING.virtualHourlyRateCents / 100} an hour, when you book them.
+            The call is free, with no commitment. We&apos;ll go over session rates on the call, and sessions after it are paid when you book them.
           </p>
           <h2>What we&apos;ll talk about</h2>
           <ul className="check-list">
-            <li>The class or subject, and where things stand right now</li>
-            <li>What&apos;s been hard, and what the goal is</li>
+            <li>What&apos;s giving you trouble right now, and what the goal is</li>
+            <li>The course you&apos;re in, and where things stand in it</li>
             <li>Upcoming tests or deadlines</li>
             <li>How sessions work, and a schedule that fits</li>
           </ul>

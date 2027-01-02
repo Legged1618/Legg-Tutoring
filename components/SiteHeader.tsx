@@ -7,7 +7,7 @@ import LogoMark from "@/components/LogoMark";
  * The one header for the whole site -- marketing homepage and portal
  * alike. It determines its own auth state (rather than taking props) so
  * every page just renders <SiteHeader /> and gets the right thing:
- * logged out, "Book a consultation / Client login"; logged in, the
+ * logged out, "Book an intro call / Client login"; logged in, the
  * account menu, on every page including the homepage.
  */
 export default async function SiteHeader() {
@@ -37,7 +37,7 @@ export default async function SiteHeader() {
             <Link href="/about" className="nav-hide-sm">
               About
             </Link>
-            <Link href="/consultation">Book a consultation</Link>
+            <Link href="/consultation">Book an intro call</Link>
             <Link href="/portal/login">Client login</Link>
           </div>
         </nav>
