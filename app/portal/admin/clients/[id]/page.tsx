@@ -230,10 +230,10 @@ export default async function AdminClientPage({
       </div>
 
       <div className="section-head sub">
-        <h3>Consultations ({(consultations ?? []).length})</h3>
+        <h3>Intro calls ({(consultations ?? []).length})</h3>
       </div>
       <div className="session-list">
-        {(consultations ?? []).length === 0 && <p className="empty-state">No consultation on file.</p>}
+        {(consultations ?? []).length === 0 && <p className="empty-state">No intro call on file.</p>}
         {((consultations ?? []) as Record<string, any>[]).map((c) => (
           <div className="session-row" key={c.id}>
             <div>
@@ -241,8 +241,12 @@ export default async function AdminClientPage({
               <div className="meta">
                 {c.status.replaceAll("_", " ")} &middot; outcome: {c.outcome.replaceAll("_", " ")}
               </div>
-              {c.subject && <div className="meta">Subject: {c.subject}</div>}
-              {c.notes && <div className="meta">Notes: {c.notes}</div>}
+              {c.subject && <div className="meta">Course: {c.subject}</div>}
+              {c.notes && (
+                <div className="meta consult-challenges">
+                  <strong>Current challenges:</strong> {c.notes}
+                </div>
+              )}
             </div>
           </div>
         ))}

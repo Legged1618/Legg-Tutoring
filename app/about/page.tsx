@@ -93,7 +93,7 @@ export default function AboutPage() {
             </p>
             <div className="hero-cta-row">
               <Link href="/consultation" className="btn">
-                Book a free consultation
+                Book a free intro call
               </Link>
             </div>
           </div>
@@ -227,7 +227,7 @@ export default function AboutPage() {
           <h2>Let&apos;s talk about your goals</h2>
           <p>A free 15-minute call is the easiest way to see if we&apos;re a good fit.</p>
           <Link href="/consultation" className="btn btn-light">
-            Book a free consultation
+            Book a free intro call
           </Link>
         </Reveal>
       </section>

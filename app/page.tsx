@@ -158,7 +158,7 @@ export default async function HomePage() {
                       </p>
                       <div className="hero-cta-row">
                         <Link href="/consultation" className="btn">
-                          New client? Book a free consultation
+                          New client? Book a free intro call
                         </Link>
                         <Link href={secondCta.href} className="btn btn-secondary">
                           {secondCta.label}
@@ -239,7 +239,7 @@ export default async function HomePage() {
                       <span className="eyebrow">Pricing &amp; policies</span>
                       <h2 className="hero-title">Free call, paid sessions</h2>
                       <p className="lede">
-                        The consultation call is always free, and we&apos;ll go over session rates on
+                        The intro call is always free, and we&apos;ll go over session rates on
                         it. Sessions are paid when you book, with a full refund if you cancel at least{" "}
                         {CANCELLATION_WINDOW_HOURS} hours ahead.
                       </p>
@@ -288,7 +288,7 @@ export default async function HomePage() {
           />
           <ul className="hero-facts">
             <li>
-              <strong>Free</strong> 15-minute consultation call
+              <strong>Free</strong> 15-minute intro call
             </li>
             <li>
               <strong>One-on-one</strong> live sessions
@@ -364,7 +364,7 @@ export default async function HomePage() {
           </div>
           <Reveal className="subject-note">
             <p>
-              Don&apos;t see your school or course? Ask about it in your free consultation. Students
+              Don&apos;t see your school or course? Ask about it on your free intro call. Students
               anywhere in the U.S., and high schoolers taking Algebra II through AP Calculus, are
               welcome too.
             </p>
@@ -417,11 +417,11 @@ export default async function HomePage() {
           <Reveal className="section-head">
             <span className="section-number">04</span>
             <h2>Pricing &amp; policies</h2>
-            <p>The consultation call is free. Tutoring sessions are one flat hourly rate, which we&apos;ll go over on the call, and are paid when you book.</p>
+            <p>The intro call is free. Tutoring sessions are one flat hourly rate, which we&apos;ll go over on the call, and are paid when you book.</p>
           </Reveal>
           <div className="pricing-grid">
             <Reveal className="price-card">
-              <span className="price-label">Consultation</span>
+              <span className="price-label">Intro call</span>
               <div className="price-amount">Free</div>
               <p className="price-sub">15-minute video call</p>
               <ul className="check-list">
@@ -553,7 +553,7 @@ export default async function HomePage() {
           <h2>Ready to get unstuck?</h2>
           <p>Book a free 15-minute call and we&apos;ll make a plan together.</p>
           <Link href="/consultation" className="btn btn-light">
-            Book a free consultation
+            Book a free intro call
           </Link>
         </Reveal>
       </section>

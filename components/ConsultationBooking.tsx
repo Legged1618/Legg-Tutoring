@@ -2,6 +2,37 @@
 
 import { useEffect, useState } from "react";
 import { groupSlotsByDay } from "@/lib/slotDisplay";
+import { CAMPUSES } from "@/lib/campusCourses";
+
+// Special values for the school dropdown, besides the campus ids.
+const OTHER_COLLEGE = "other-college";
+const HIGH_SCHOOL = "high-school";
+const NOT_IN_SCHOOL = "not-in-school";
+// Special value for the course dropdown.
+const OTHER_COURSE = "other";
+
+/**
+ * One line for the tutor, e.g. "Virginia Tech · MATH 2204 Multivariable Calculus".
+ * Every part is optional, so this leaves out whatever the student skipped.
+ */
+function describeCourse(school: string, otherSchool: string, course: string, otherCourse: string) {
+  const campus = CAMPUSES.find((c) => c.id === school);
+  const typed = otherCourse.trim();
+  let schoolText = "";
+  let courseText = typed;
+  if (campus) {
+    schoolText = campus.name;
+    const picked = campus.courses.find(([code]) => code === course);
+    courseText = picked ? `${picked[0]} ${picked[1]}` : course === OTHER_COURSE ? typed : "";
+  } else if (school === OTHER_COLLEGE) {
+    schoolText = otherSchool.trim() || "Another college";
+  } else if (school === HIGH_SCHOOL) {
+    schoolText = "High school";
+  } else if (school === NOT_IN_SCHOOL) {
+    schoolText = "Not in school";
+  }
+  return [schoolText, courseText].filter(Boolean).join(" · ");
+}
 
 type SlotsResponse = {
   slots: string[];
@@ -15,7 +46,11 @@ export default function ConsultationBooking() {
   const [selected, setSelected] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
+  const [school, setSchool] = useState("");
+  const [otherSchool, setOtherSchool] = useState("");
+  const [course, setCourse] = useState("");
+  const [otherCourse, setOtherCourse] = useState("");
+  const [challenges, setChallenges] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "error" | "done">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [booked, setBooked] = useState<{ when: string; meetingUrl: string | null } | null>(null);
@@ -48,7 +83,8 @@ export default function ConsultationBooking() {
       body: JSON.stringify({
         fullName,
         email,
-        subject,
+        subject: describeCourse(school, otherSchool, course, otherCourse),
+        notes: challenges,
         scheduledAt: selected,
       }),
     });
@@ -125,6 +161,7 @@ export default function ConsultationBooking() {
   }
 
   const days = groupSlotsByDay(data.slots, data.timezone);
+  const selectedCampus = CAMPUSES.find((c) => c.id === school);
 
   return (
     <div className="slot-picker">
@@ -202,16 +239,100 @@ export default function ConsultationBooking() {
               />
             </div>
             <div className="field">
-              <label htmlFor="subject">What do you need help with?</label>
-              <input
-                id="subject"
-                placeholder="e.g. Algebra 2, Calculus AB, SAT math"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
+              <label htmlFor="school">
+                Where are you in school? <span className="field-optional">(optional)</span>
+              </label>
+              <select
+                id="school"
+                value={school}
+                onChange={(e) => {
+                  setSchool(e.target.value);
+                  setCourse("");
+                }}
+              >
+                <option value="">
+                  Choose one
+                </option>
+                {CAMPUSES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+                <option value={OTHER_COLLEGE}>Another college or university</option>
+                <option value={HIGH_SCHOOL}>High school</option>
+                <option value={NOT_IN_SCHOOL}>Not in school right now</option>
+              </select>
+            </div>
+            {school === OTHER_COLLEGE && (
+              <div className="field">
+                <label htmlFor="otherSchool">Which school?</label>
+                <input
+                  id="otherSchool"
+                  maxLength={120}
+                  value={otherSchool}
+                  onChange={(e) => setOtherSchool(e.target.value)}
+                />
+              </div>
+            )}
+            {selectedCampus && (
+              <div className="field">
+                <label htmlFor="course">Which course?</label>
+                <select
+                  id="course"
+                  value={course}
+                  onChange={(e) => setCourse(e.target.value)}
+                >
+                  <option value="">
+                    Choose your course
+                  </option>
+                  {selectedCampus.courses.map(([code, title]) => (
+                    <option key={code} value={code}>
+                      {code} &middot; {title}
+                    </option>
+                  ))}
+                  <option value={OTHER_COURSE}>Something else</option>
+                </select>
+              </div>
+            )}
+            {school && (!selectedCampus || course === OTHER_COURSE) && (
+              <div className="field">
+                <label htmlFor="otherCourse">
+                  {school === HIGH_SCHOOL
+                    ? "Which class?"
+                    : school === NOT_IN_SCHOOL
+                      ? "What do you want to work on?"
+                      : "Which course?"}
+                </label>
+                <input
+                  id="otherCourse"
+                  maxLength={120}
+                  placeholder={
+                    school === HIGH_SCHOOL
+                      ? "e.g. Algebra 2, AP Calculus AB, SAT math"
+                      : school === NOT_IN_SCHOOL
+                        ? "e.g. a placement test, brushing up before a class"
+                        : "e.g. MATH 151, Calculus II"
+                  }
+                  value={otherCourse}
+                  onChange={(e) => setOtherCourse(e.target.value)}
+                />
+              </div>
+            )}
+            <div className="field">
+              <label htmlFor="challenges">
+                What&apos;s giving you trouble right now? <span className="field-optional">(optional)</span>
+              </label>
+              <textarea
+                id="challenges"
+                rows={4}
+                maxLength={2000}
+                placeholder="A topic that isn't clicking, a homework set, an exam coming up... Anything that helps me prepare for the call."
+                value={challenges}
+                onChange={(e) => setChallenges(e.target.value)}
               />
             </div>
             <button className="btn" type="submit" disabled={status === "submitting"}>
-              {status === "submitting" ? "Booking..." : "Confirm free consultation"}
+              {status === "submitting" ? "Booking..." : "Confirm free intro call"}
             </button>
           </form>
           {status === "error" && <p className="notice error">{errorMessage}</p>}

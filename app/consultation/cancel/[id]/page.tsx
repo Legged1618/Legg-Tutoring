@@ -23,22 +23,22 @@ export default async function CancelConsultationPage({
       <SiteHeader />
       <div className="portal-shell wrap" style={{ display: "flex" }}>
         <div className="portal-card">
-          <h1>Cancel consultation</h1>
+          <h1>Cancel intro call</h1>
 
           {!consultation ? (
             <p className="notice error">
-              We couldn&apos;t find that consultation. It may already be cancelled.
+              We couldn&apos;t find that intro call. It may already be cancelled.
             </p>
           ) : cancelled === "1" || consultation.status === "cancelled" ? (
             <p className="notice success">
-              Your consultation has been cancelled. No action needed on your end.
+              Your intro call has been cancelled. No action needed on your end.
             </p>
           ) : consultation.status !== "scheduled" ? (
-            <p className="notice">This consultation can&apos;t be cancelled anymore.</p>
+            <p className="notice">This intro call can&apos;t be cancelled anymore.</p>
           ) : (
             <>
               <p className="notice" style={{ marginBottom: 20 }}>
-                {consultation.full_name}&apos;s free consultation on{" "}
+                {consultation.full_name}&apos;s free intro call on{" "}
                 {new Date(consultation.scheduled_at).toLocaleString("en-US", {
                   timeZone: process.env.TUTOR_TIMEZONE || "America/New_York",
                   weekday: "long",
@@ -51,7 +51,7 @@ export default async function CancelConsultationPage({
               </p>
               <form action={`/api/consultations/${id}/cancel`} method="post">
                 <button className="btn btn-secondary" type="submit">
-                  Cancel this consultation
+                  Cancel this intro call
                 </button>
               </form>
             </>
