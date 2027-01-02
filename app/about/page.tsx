@@ -3,6 +3,8 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProfileAvatar from "@/components/ProfileAvatar";
+import SitePhoto from "@/components/SitePhoto";
+import { ABOUT_BACKGROUND } from "@/lib/photos";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -186,9 +188,13 @@ export default function AboutPage() {
             </dl>
           </Reveal>
           <Reveal className="split-media" delay={120}>
-            <div className="photo-placeholder">
-              <span>Image placeholder: you at work, or something from outside math</span>
-            </div>
+            {ABOUT_BACKGROUND ? (
+              <SitePhoto photo={ABOUT_BACKGROUND} />
+            ) : (
+              <div className="photo-placeholder">
+                <span>Image placeholder: you at work, or something from outside math</span>
+              </div>
+            )}
           </Reveal>
         </div>
       </section>

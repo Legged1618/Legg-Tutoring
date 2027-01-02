@@ -7,6 +7,9 @@ import ProfileAvatar from "@/components/ProfileAvatar";
 import ArticleArt, { type ArticleArtKind } from "@/components/ArticleArt";
 import Reveal from "@/components/Reveal";
 import CampusCourses from "@/components/CampusCourses";
+import Image from "next/image";
+import { PhotoCredit } from "@/components/SitePhoto";
+import { REGION_BAND } from "@/lib/photos";
 import { createClient } from "@/lib/supabase/server";
 import { PRICING, CANCELLATION_WINDOW_HOURS } from "@/lib/pricing";
 import { BOOKING_WINDOW_DAYS, SESSION_MIN_NOTICE_HOURS } from "@/lib/availability";
@@ -473,6 +476,32 @@ export default async function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* DRAFT copy for Ed to edit: regional photo band. Photo is set in lib/photos.ts. */}
+      {REGION_BAND && (
+        <section className="region-band" aria-label="Based in Roanoke">
+          <Image
+            src={REGION_BAND.src}
+            alt={REGION_BAND.alt}
+            fill
+            sizes="100vw"
+            className="region-band-img"
+            style={{ objectPosition: REGION_BAND.focus ?? "50% 50%" }}
+          />
+          <div className="region-band-shade" />
+          <div className="wrap region-band-copy">
+            <Reveal>
+              <span className="eyebrow">Based in Roanoke, VA</span>
+              <h2>Math help from the Roanoke Valley</h2>
+              <p>
+                I work with college students across Southwest Virginia, online, at hours that fit
+                around classes, labs and jobs.
+              </p>
+            </Reveal>
+          </div>
+          <PhotoCredit photo={REGION_BAND} className="photo-credit region-band-credit" />
+        </section>
+      )}
 
       <section className="band band-tint" id="about">
         <div className="wrap about-teaser">

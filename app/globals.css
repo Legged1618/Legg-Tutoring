@@ -700,6 +700,66 @@ header {
   border-radius: 6px;
 }
 
+/* ---------- Photos ---------- */
+.site-photo { margin: 0; }
+.site-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: #EFE8D9;
+}
+.photo-credit {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+.photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.region-band {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+.region-band-img { object-fit: cover; }
+.region-band-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(29, 39, 51, 0.78) 0%, rgba(29, 39, 51, 0.35) 55%, rgba(29, 39, 51, 0) 80%),
+    linear-gradient(180deg, rgba(29, 39, 51, 0) 40%, rgba(29, 39, 51, 0.6) 100%);
+}
+.region-band-copy {
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+.region-band-copy .eyebrow { color: #E6C58F; }
+.region-band-copy h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  color: #fff;
+}
+.region-band-copy p { max-width: 520px; color: #E3E7EB; }
+.region-band-credit {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 700px) {
+  .region-band { min-height: 380px; }
+  .region-band-copy { padding-bottom: 48px; }
+}
+
 /* ---------- Pricing and policies ---------- */
 .pricing-grid {
   display: grid;
