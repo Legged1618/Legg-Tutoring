@@ -1,8 +1,24 @@
+import Image from "next/image";
+import { PORTRAIT } from "@/lib/photos";
+
 /**
- * Stand-in portrait until Ed's photo is uploaded: a soft default profile
- * graphic. Swap for an <Image> once the real photo is in /public.
+ * Ed's portrait. Shows his photo once PORTRAIT is set in lib/photos.ts;
+ * until then, a soft default profile graphic.
  */
 export default function ProfileAvatar({ size = 220, label = "Photo coming soon" }: { size?: number; label?: string }) {
+  if (PORTRAIT) {
+    return (
+      <Image
+        className="profile-avatar"
+        src={PORTRAIT.src}
+        alt={PORTRAIT.alt}
+        width={size}
+        height={size}
+        sizes={`${size}px`}
+        style={{ objectFit: "cover", objectPosition: PORTRAIT.focus ?? "50% 30%" }}
+      />
+    );
+  }
   return (
     <svg
       className="profile-avatar"
