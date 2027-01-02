@@ -99,6 +99,13 @@ const PROBLEMS: Problem[] = [
   },
   {
     topic: "Discrete Math",
+    level: "Pigeonhole principle",
+    prompt: "13 people: must two share a birth month?",
+    steps: ["Boxes: 12 months", "Pigeons: 13 people", "13 > 12, so some month gets 2"],
+    answer: "Yes, always",
+  },
+  {
+    topic: "Discrete Math",
     level: "Counting",
     prompt: "Ways to choose 2 of 5 people",
     steps: ["C(n, k) = n! / (k!(n − k)!)", "5! / (2! · 3!)", "120 / 12"],
