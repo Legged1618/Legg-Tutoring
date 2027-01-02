@@ -1,7 +1,7 @@
 /**
  * Nearby campuses and the math courses students there most often need help
  * with, by catalog number. Lists match the v3 campus flyers. Used by the
- * consultation booking form's school + course picker.
+ * intro call form's school + course picker and the homepage course finder.
  */
 
 export type Campus = { id: string; name: string; courses: [code: string, title: string][] };
@@ -75,6 +75,21 @@ export const CAMPUSES: Campus[] = [
       ["MTH 265", "Calculus III"],
       ["MTH 266", "Linear Algebra"],
       ["MTH 267", "Differential Equations"],
+    ],
+  },
+  {
+    id: "nrcc",
+    name: "New River",
+    courses: [
+      ["MTH 154", "Quantitative Reasoning"],
+      ["MTH 161 & 162", "Precalculus I & II"],
+      ["MTH 167", "Precalculus with Trigonometry"],
+      ["MTH 261 & 262", "Applied Calculus I & II"],
+      ["MTH 263 & 264", "Calculus I & II"],
+      ["MTH 265", "Calculus III"],
+      ["MTH 266", "Linear Algebra"],
+      ["MTH 267", "Differential Equations"],
+      ["MTH 288", "Discrete Mathematics"],
     ],
   },
 ];
