@@ -13,7 +13,7 @@ export type CalendarEntry = {
   title: string;
   colorState: "upcoming" | "resolved";
   scriptUrl?: string;
-  /** Sessions only: "Paid $65.00", "Not paid yet", etc. */
+  /** Sessions only: "Paid $55.00", "Not paid yet", etc. */
   payment?: string;
   status: string;
   outcome?: string;
