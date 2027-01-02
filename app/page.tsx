@@ -155,8 +155,8 @@ export default async function HomePage() {
                         {/* DRAFT copy for Ed to edit */}
                         One-on-one help with calculus, linear algebra, differential equations and the
                         rest of your college math, for students at Virginia Tech, Radford, Roanoke
-                        College, Hollins, Virginia Western and beyond. High school students are
-                        welcome too.
+                        College, Hollins, Virginia Western, New River, Ferrum and beyond. High
+                        school students are welcome too.
                       </p>
                       <div className="hero-cta-row">
                         <Link href="/consultation" className="btn">
@@ -213,7 +213,7 @@ export default async function HomePage() {
                       <h2 className="hero-title">Precalculus through upper-level math</h2>
                       <p className="lede">
                         Look up your course by its number at Virginia Tech, Radford, Roanoke College,
-                        Hollins or Virginia Western.
+                        Hollins, Virginia Western or New River.
                       </p>
                       <div className="hero-cta-row">
                         <a href="#subjects" className="btn btn-secondary">
