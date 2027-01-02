@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ConsultationBooking from "@/components/ConsultationBooking";
-import { PRICING } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Book a free consultation | Legg Tutoring",
@@ -19,7 +18,7 @@ export default function ConsultationPage() {
           <h1>Book a free consultation</h1>
           <p>
             A quick video call so we can meet face to face before any sessions are booked.
-            The call is free, with no commitment. Tutoring sessions after it are paid, ${PRICING.virtualHourlyRateCents / 100} an hour, when you book them.
+            The call is free, with no commitment. We&apos;ll go over session rates on the call, and sessions after it are paid when you book them.
           </p>
           <h2>What we&apos;ll talk about</h2>
           <ul className="check-list">
