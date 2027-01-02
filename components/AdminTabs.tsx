@@ -35,7 +35,7 @@ export default async function AdminTabs() {
         tabs={[
           { href: "/portal/admin/hub", label: "Hub", group: "home" },
           { href: "/portal/admin/calendar", label: "Calendar", group: "schedule" },
-          { href: "/portal/admin", label: "Consultations", count: pendingConsultations ?? 0, group: "schedule" },
+          { href: "/portal/admin", label: "Intro calls", count: pendingConsultations ?? 0, group: "schedule" },
           { href: "/portal/admin/sessions", label: "Sessions", group: "schedule" },
           { href: "/portal/admin/messages", label: "Messages", count: unreadMessages ?? 0, group: "people" },
           { href: "/portal/admin/clients", label: "Clients", group: "people" },

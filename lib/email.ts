@@ -71,10 +71,10 @@ It works on a laptop, tablet or phone with a camera.`
     : "You'll get the video call link by email before the call. It works on a laptop, tablet or phone with a camera.";
   await send({
     to: c.email,
-    subject: "Your free consultation is booked — Legg Tutoring",
+    subject: "Your free intro call is booked — Legg Tutoring",
     text: `Hi ${c.fullName},
 
-Your free 15-minute consultation is confirmed for:
+Your free 15-minute intro call is confirmed for:
 
 ${when}
 
@@ -99,7 +99,7 @@ export async function sendConsultationAlertToTutor(
   if (!to) return;
   const meetingUrl = consultationMeetingUrl();
   const lines = [
-    `${c.fullName} booked a free consultation for:`,
+    `${c.fullName} booked a free intro call for:`,
     "",
     formatWhen(c.scheduledAt),
     "",
@@ -115,11 +115,11 @@ export async function sendConsultationAlertToTutor(
       ? `\nThe client's confirmation email did NOT send: ${clientEmailProblem}`
       : null,
     "",
-    `Consultations tab: ${origin}/portal/admin`,
+    `Intro calls tab: ${origin}/portal/admin`,
   ].filter((l): l is string => l !== null);
   await send({
     to,
-    subject: `New consultation: ${c.fullName}, ${formatWhen(c.scheduledAt)}`,
+    subject: `New intro call: ${c.fullName}, ${formatWhen(c.scheduledAt)}`,
     text: lines.join("\n"),
   });
 }

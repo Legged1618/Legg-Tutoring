@@ -162,7 +162,7 @@ export default function AdminCalendarGrid({
 
       <div className="cal-legend">
         <span>
-          <span className="cal-pill consultation-upcoming" /> Consultation
+          <span className="cal-pill consultation-upcoming" /> Intro call
         </span>
         <span>
           <span className="cal-pill session-upcoming" /> Session
@@ -231,7 +231,7 @@ export default function AdminCalendarGrid({
 
           <div className="cal-detail-pills">
             <span className="status-pill outline">
-              {selectedEntry.kind === "consultation" ? "Consultation" : "Session"}
+              {selectedEntry.kind === "consultation" ? "Intro call" : "Session"}
             </span>
             <StatusPill value={selectedEntry.status} />
             {selectedEntry.outcome && <StatusPill value={selectedEntry.outcome} prefix="Outcome:" />}

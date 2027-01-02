@@ -23,12 +23,12 @@ export async function POST(
     .maybeSingle();
 
   if (!consultation) {
-    return NextResponse.json({ error: "Consultation not found." }, { status: 404 });
+    return NextResponse.json({ error: "Intro call not found." }, { status: 404 });
   }
 
   if (consultation.status !== "scheduled") {
     return NextResponse.json(
-      { error: "This consultation can't be cancelled." },
+      { error: "This intro call can't be cancelled." },
       { status: 400 }
     );
   }
@@ -40,7 +40,7 @@ export async function POST(
   if (!(await isTutorRequest())) {
     after(() =>
       notifyTutor({
-        title: "Consultation cancelled",
+        title: "Intro call cancelled",
         body: `${consultation.full_name}, was ${formatShort(new Date(consultation.scheduled_at))}`,
         url: "/portal/admin/calendar",
       })

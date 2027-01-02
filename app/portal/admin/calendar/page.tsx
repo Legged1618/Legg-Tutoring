@@ -164,7 +164,7 @@ export default async function AdminCalendarPage({
       <AdminTabs />
       {!meetingUrl && (
         <p className="notice error portal-banner">
-          No video call link is set, so consultations and sessions have no Join button. Add your
+          No video call link is set, so intro calls and sessions have no Join button. Add your
           Google Meet link in Vercel as <code>CONSULTATION_MEETING_URL</code>, then redeploy.
         </p>
       )}

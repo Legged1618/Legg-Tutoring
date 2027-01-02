@@ -41,7 +41,7 @@ export default async function AdminPage() {
       <div className="portal-shell wrap">
         <AdminTabs />
         <div className="section-head">
-          <h2>Consultations</h2>
+          <h2>Intro calls</h2>
           <p>
             Everyone is auto-approved for portal access when they book. Mark
             &quot;Not a fit&quot; after a call to revoke that.
@@ -50,7 +50,7 @@ export default async function AdminPage() {
 
         {!meetingUrl && (
           <p className="notice error portal-banner">
-            No video call link is set, so clients have no way to join a consultation. In Vercel, add
+            No video call link is set, so clients have no way to join an intro call. In Vercel, add
             your Google Meet link as <code>CONSULTATION_MEETING_URL</code> (it must start with
             https://), then redeploy.
           </p>

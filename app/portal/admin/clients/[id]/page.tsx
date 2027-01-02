@@ -230,10 +230,10 @@ export default async function AdminClientPage({
       </div>
 
       <div className="section-head sub">
-        <h3>Consultations ({(consultations ?? []).length})</h3>
+        <h3>Intro calls ({(consultations ?? []).length})</h3>
       </div>
       <div className="session-list">
-        {(consultations ?? []).length === 0 && <p className="empty-state">No consultation on file.</p>}
+        {(consultations ?? []).length === 0 && <p className="empty-state">No intro call on file.</p>}
         {((consultations ?? []) as Record<string, any>[]).map((c) => (
           <div className="session-row" key={c.id}>
             <div>

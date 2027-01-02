@@ -79,7 +79,7 @@ export async function POST(request: Request) {
         { status: 409 }
       );
     }
-    return NextResponse.json({ error: "Could not book the consultation." }, { status: 500 });
+    return NextResponse.json({ error: "Could not book the intro call." }, { status: 500 });
   }
 
   // Every consultation is auto-approved immediately -- no manual review gate
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
 
   after(async () => {
     await notifyTutor({
-      title: clientEmailProblem ? "New consultation (client email failed)" : "New consultation booked",
+      title: clientEmailProblem ? "New intro call (client email failed)" : "New intro call booked",
       body: `${consultation.full_name}, ${formatShort(new Date(consultation.scheduled_at))}`,
       url: "/portal/admin",
     });

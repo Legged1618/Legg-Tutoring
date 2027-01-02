@@ -11,20 +11,27 @@ const NOT_IN_SCHOOL = "not-in-school";
 // Special value for the course dropdown.
 const OTHER_COURSE = "other";
 
-/** One line for the tutor, e.g. "Virginia Tech · MATH 2204 Multivariable Calculus". */
+/**
+ * One line for the tutor, e.g. "Virginia Tech · MATH 2204 Multivariable Calculus".
+ * Every part is optional, so this leaves out whatever the student skipped.
+ */
 function describeCourse(school: string, otherSchool: string, course: string, otherCourse: string) {
   const campus = CAMPUSES.find((c) => c.id === school);
   const typed = otherCourse.trim();
+  let schoolText = "";
+  let courseText = typed;
   if (campus) {
+    schoolText = campus.name;
     const picked = campus.courses.find(([code]) => code === course);
-    const courseText = picked ? `${picked[0]} ${picked[1]}` : typed || "course not listed";
-    return `${campus.name} · ${courseText}`;
+    courseText = picked ? `${picked[0]} ${picked[1]}` : course === OTHER_COURSE ? typed : "";
+  } else if (school === OTHER_COLLEGE) {
+    schoolText = otherSchool.trim() || "Another college";
+  } else if (school === HIGH_SCHOOL) {
+    schoolText = "High school";
+  } else if (school === NOT_IN_SCHOOL) {
+    schoolText = "Not in school";
   }
-  if (school === OTHER_COLLEGE) {
-    return `${otherSchool.trim() || "Another college"} · ${typed || "course not given"}`;
-  }
-  if (school === HIGH_SCHOOL) return `High school · ${typed || "class not given"}`;
-  return typed ? `Not in school · ${typed}` : "";
+  return [schoolText, courseText].filter(Boolean).join(" · ");
 }
 
 type SlotsResponse = {
@@ -232,17 +239,18 @@ export default function ConsultationBooking() {
               />
             </div>
             <div className="field">
-              <label htmlFor="school">Where are you in school?</label>
+              <label htmlFor="school">
+                Where are you in school? <span className="field-optional">(optional)</span>
+              </label>
               <select
                 id="school"
-                required
                 value={school}
                 onChange={(e) => {
                   setSchool(e.target.value);
                   setCourse("");
                 }}
               >
-                <option value="" disabled>
+                <option value="">
                   Choose one
                 </option>
                 {CAMPUSES.map((c) => (
@@ -260,7 +268,6 @@ export default function ConsultationBooking() {
                 <label htmlFor="otherSchool">Which school?</label>
                 <input
                   id="otherSchool"
-                  required
                   maxLength={120}
                   value={otherSchool}
                   onChange={(e) => setOtherSchool(e.target.value)}
@@ -272,11 +279,10 @@ export default function ConsultationBooking() {
                 <label htmlFor="course">Which course?</label>
                 <select
                   id="course"
-                  required
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
                 >
-                  <option value="" disabled>
+                  <option value="">
                     Choose your course
                   </option>
                   {selectedCampus.courses.map(([code, title]) => (
@@ -299,7 +305,6 @@ export default function ConsultationBooking() {
                 </label>
                 <input
                   id="otherCourse"
-                  required={school !== NOT_IN_SCHOOL}
                   maxLength={120}
                   placeholder={
                     school === HIGH_SCHOOL
@@ -314,10 +319,11 @@ export default function ConsultationBooking() {
               </div>
             )}
             <div className="field">
-              <label htmlFor="challenges">What&apos;s giving you trouble right now?</label>
+              <label htmlFor="challenges">
+                What&apos;s giving you trouble right now? <span className="field-optional">(optional)</span>
+              </label>
               <textarea
                 id="challenges"
-                required
                 rows={4}
                 maxLength={2000}
                 placeholder="A topic that isn't clicking, a homework set, an exam coming up... Anything that helps me prepare for the call."
@@ -326,7 +332,7 @@ export default function ConsultationBooking() {
               />
             </div>
             <button className="btn" type="submit" disabled={status === "submitting"}>
-              {status === "submitting" ? "Booking..." : "Confirm free consultation"}
+              {status === "submitting" ? "Booking..." : "Confirm free intro call"}
             </button>
           </form>
           {status === "error" && <p className="notice error">{errorMessage}</p>}

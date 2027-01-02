@@ -158,14 +158,14 @@ export default async function PortalDashboard({
 
       {!approved && (
         <p className="notice portal-banner">
-          Book a free consultation call on the <Link href="/">main page</Link> to get started. If
+          Book a free intro call on the <Link href="/">main page</Link> to get started. If
           Legg Tutoring is a good fit for your needs, you&apos;ll book sessions on this page.
         </p>
       )}
 
       {nextConsultation && (
         <div className="next-card portal-banner">
-          <span className="next-card-eyebrow">Free consultation</span>
+          <span className="next-card-eyebrow">Free intro call</span>
           <strong className="next-card-when">{formatDay(new Date(nextConsultation.scheduled_at))}</strong>
           <span className="next-card-time">
             {formatTime(new Date(nextConsultation.scheduled_at))} &middot;{" "}

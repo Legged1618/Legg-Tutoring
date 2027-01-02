@@ -135,7 +135,7 @@ export default async function AdminFlyersPage() {
         <h2>Flyers</h2>
         <p>
           QR scans from printed flyers, and how many of those people went on to book. A flyer gets
-          credit for a consultation booked within {FLYER_COOKIE_DAYS} days of a scan on the same
+          credit for an intro call booked within {FLYER_COOKIE_DAYS} days of a scan on the same
           phone or browser.
         </p>
       </div>
@@ -157,7 +157,7 @@ export default async function AdminFlyersPage() {
                 <th>Flyer</th>
                 <th>Scans</th>
                 <th>People</th>
-                <th>Consults</th>
+                <th>Intro calls</th>
                 <th>Booked</th>
                 <th>Good fit</th>
                 <th>Paying clients</th>

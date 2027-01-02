@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ConsultationBooking from "@/components/ConsultationBooking";
 
 export const metadata: Metadata = {
-  title: "Book a free consultation | Legg Tutoring",
+  title: "Book a free intro call | Legg Tutoring",
   description: "Book a free 15-minute video call with Legg Tutoring.",
 };
 
@@ -15,7 +15,7 @@ export default function ConsultationPage() {
       <div className="consult-shell wrap">
         <aside className="consult-note">
           <span className="eyebrow">Free &middot; 15 minutes &middot; By video</span>
-          <h1>Book a free consultation</h1>
+          <h1>Book a free intro call</h1>
           <p>
             A quick video call so we can meet face to face before any sessions are booked.
             The call is free, with no commitment. We&apos;ll go over session rates on the call, and sessions after it are paid when you book them.
