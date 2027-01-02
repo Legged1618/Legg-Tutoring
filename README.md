@@ -11,7 +11,7 @@ Marketing site + one system for everything: free-consultation booking (no login)
 - `lib/calendarWindow.ts` — the Monday-aligned rolling window math shared by both calendars (admin and client). Window length must stay a multiple of 7, or Previous/Next paging drifts off the week grid.
 - `app/api/*` — server-side logic: consultation availability + booking, session booking, Stripe Checkout + webhook, cancellation/refunds.
 - `supabase/schema.sql` — the database schema (clients, sessions, consultations, time_off) with row-level security. **If you already ran this once, re-run it** — it's all `if not exists`, so it only adds the new `time_off` table without touching your existing data.
-- `lib/pricing.ts` — **all rates and the late-cancellation fee live here.** Currently $65/hr flat, virtual-only, $10 late-cancellation fee.
+- `lib/pricing.ts` — **all rates and the late-cancellation fee live here.** Currently $55/hr flat, virtual-only, $10 late-cancellation fee.
 - `lib/availability.ts` — **your weekly working hours live here** (`WEEKLY_AVAILABILITY`), shared by both consultations and paid sessions. Currently 12pm-9pm every day, `TUTOR_TIMEZONE`. Edit to match your real schedule.
 
 This is a scaffold: the structure and logic are in place, but it needs real accounts (Supabase, Stripe, Resend, Vercel) connected before it does anything live.
@@ -21,7 +21,7 @@ This is a scaffold: the structure and logic are in place, but it needs real acco
 1. A visitor books a free consultation on `/consultation` (or the homepage) — no account needed. They pick an open slot (computed from `lib/availability.ts` minus already-booked times) and give their name/email/phone/subject.
 2. **They're approved for portal access immediately** — no manual review gate. The client gets a confirmation email (via Resend). You don't get an email for this anymore -- check `/portal/admin/notifications` instead (see below).
 3. The client can cancel the free consultation any time with one click via the link in their confirmation email (`/consultation/cancel/[id]`) — no policy, no fee, it's free.
-4. That person can go to `/portal` any time, sign in with a magic link, and book/pay for a real session (virtual only, $65/hr flat, via Stripe Checkout before it's confirmed) by clicking an open day on their calendar. **This is where the cancellation policy (24-hour refund rule) actually applies** — never to the free consultation.
+4. That person can go to `/portal` any time, sign in with a magic link, and book/pay for a real session (virtual only, $55/hr flat, via Stripe Checkout before it's confirmed) by clicking an open day on their calendar. **This is where the cancellation policy (24-hour refund rule) actually applies** — never to the free consultation.
 5. After the call, if it turns out not to be a fit, go to `/portal/admin` (signed in as `TUTOR_EMAIL`) and mark it "Not a fit" to revoke that email's portal access. Everything upcoming -- consultations and sessions together -- is also visible at `/portal/admin/calendar`, click any entry for its details.
 6. Either side can cancel a paid session from `/portal`; refunds follow the 24-hour policy automatically. You cancel by signing in with the email in `TUTOR_EMAIL`.
 
@@ -77,7 +77,7 @@ Students outside your Google account click "Ask to join", so you admit each one 
 
 ### 6. Rates and availability
 
-- `lib/pricing.ts` — `virtualHourlyRateCents` (currently 6500 = $65/hr) and `lateCancelFlatFeeCents` (currently 1000 = $10), both in cents.
+- `lib/pricing.ts` — `virtualHourlyRateCents` (currently 5500 = $55/hr) and `lateCancelFlatFeeCents` (currently 1000 = $10), both in cents.
 - `lib/availability.ts` — edit `WEEKLY_AVAILABILITY` to your real working hours (day of week + start/end time, in `TUTOR_TIMEZONE`). Applies to both consultations and paid sessions.
 
 These match the "Consultation Script & Policy" doc.

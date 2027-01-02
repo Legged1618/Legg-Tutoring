@@ -4,7 +4,7 @@
  * business is positioned as nationwide/virtual-first.
  */
 export const PRICING = {
-  virtualHourlyRateCents: 6500, // $65/hr
+  virtualHourlyRateCents: 5500, // $55/hr (Ed, 2027-01-01; was $65)
   lateCancelFlatFeeCents: 1000, // $10 flat fee for cancellations inside the 24h window
   currency: "usd",
 } as const;
@@ -13,9 +13,9 @@ export const PRICING = {
  * What each session length costs: the hourly rate, pro rata.
  */
 export const SESSION_PRICE_CENTS: Record<number, number> = {
-  30: 3250,
-  60: 6500,
-  120: 13000,
+  30: 2750,
+  60: 5500,
+  120: 11000,
 };
 
 export function sessionPriceCents(durationMinutes: number): number {

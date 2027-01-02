@@ -39,7 +39,7 @@ export function formatDate(date: Date): string {
   });
 }
 
-/** A session's payment state for the admin views: "Paid $65.00", "Not paid yet", etc. */
+/** A session's payment state for the admin views: "Paid $55.00", "Not paid yet", etc. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Supabase rows are untyped here
 export function sessionPaymentLabel(s: Record<string, any>): string {
   const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
