@@ -111,6 +111,8 @@ const SESSION_PLAN = [
 ];
 
 const SHOW_REVIEWS = false;
+// "Worth a Look" resources: hidden for now (Ed, 2027-01-02). Flip to bring it back.
+const SHOW_ARTICLES = false;
 
 function dollars(cents: number) {
   return `$${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
@@ -153,8 +155,8 @@ export default async function HomePage() {
                         {/* DRAFT copy for Ed to edit */}
                         One-on-one help with calculus, linear algebra, differential equations and the
                         rest of your college math, for students at Virginia Tech, Radford, Roanoke
-                        College, Hollins, Virginia Western and beyond. Bring the problem set;
-                        we&apos;ll work through it together.
+                        College, Hollins, Virginia Western and beyond. High school students are
+                        welcome too.
                       </p>
                       <div className="hero-cta-row">
                         <Link href="/consultation" className="btn">
@@ -294,7 +296,7 @@ export default async function HomePage() {
               <strong>One-on-one</strong> live sessions
             </li>
             <li>
-              <strong>Roanoke</strong> based, online from anywhere
+              Based in <strong>Roanoke, VA</strong>
             </li>
           </ul>
         </div>
@@ -521,6 +523,7 @@ export default async function HomePage() {
       </section>
       )}
 
+      {SHOW_ARTICLES && (
       <section className="band band-tint" id="media">
         <div className="wrap">
           <Reveal className="section-head">
@@ -547,6 +550,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="cta-band">
         <Reveal className="wrap cta-band-inner">
